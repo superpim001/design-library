@@ -1,0 +1,1 @@
+checklists/: qa and role checklists. athena's done checklist is at /home/box/shared/done-checklists/athena.md (shared path; renamed from studio.md on 2026-12-03); the qa critic pass rule is in ../rules.md (clipping).

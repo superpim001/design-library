@@ -1,0 +1,30 @@
+# Backups
+*.bak*
+
+# Virtualenvs, Node, caches
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+*.egg-info/
+
+# Secrets and credentials
+.env*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.p12
+*.pfx
+credentials*.json
+
+# Videos
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.m4v
