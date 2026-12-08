@@ -113,3 +113,8 @@ Same rules as look: short change list (change / leave alone), always mock option
 - at the start of every motion or video project, read /home/box/shared/design-library/motion-menu.md: optional ideas from one video, not rules. pick 2-3 that fit plus one wildcard, offer each as one line inside the 3-6 beat plan, build only what Jose says yes to, log likes and rejects in taste-edits.md.
 - sound mix default (2026-11-05, jose): toolchain/mix_sfx.sh = bed 0.12 at rest, duck ratio 0.5 (bed x0.5 = 0.06 under voice), sfx 0.35, two-pass loudnorm -14 LUFS / TP -1.
 - transitions (2026-11-05, jose): light-leak shader is optional; don't use whip-pan as-is (stepped streaks). crossfade stays the plain default.
+
+## design options live in a canvas first (jose 2026-12-08)
+- when design options can be shown in a canvas, put them there first. that means a grok build canvas inside the project, drawn live from the real source, with switchers, a side-by-side compare view and interactive controls such as sliders or press buttons. do this instead of only attaching rendered images.
+- attached images and mp4s are still for phone-size proof, the making-of replay and playable motion clips. they come alongside the canvas link, never in place of it.
+- the canvas never edits plugin or app source and never touches main. commit only the canvas files on a design branch.
