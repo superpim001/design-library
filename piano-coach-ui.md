@@ -72,14 +72,18 @@ Source: oil-ui visual-review dispatch, https://github.com/oil-oil/oil-ui, commit
 
 After Jose approves a UI change, hand Maurice a gray-only coded spec sheet of the component: plan view, exploded view, and measurements coded S# (spacing), H# (heights), and R# (radii). Mark unknown numbers `[TBD]`. Do not invent values. The sheet is a document, not the app skin. This is a method only. The dimensional-drawing skill is not installed.
 
+Concentric corners: every R# row names the outer radius, the gap and the inner radius, and inner = outer minus gap (a 28 px card with 20 px padding gets 8 px buttons). A mismatch over 2 px is a finding. Check a mock page with `node /home/box/shared/skills-library/ui-motion-checks/radii-check.mjs page.html`. Jose yes 2026-12-09 on Athena's pick card, heyyashd review. Source: heyyashd UI motion post, https://x.com/heyyashd/status/2130575302044827696, written in our own words.
+
 Source: dimensional-drawing, https://github.com/enesozturk/dimensional-drawing, commit 5c457437c8c83524308aad3b7443e81adcc13153 (MIT). Written in our own words.
 
 Motion rows (jose yes 2026-12-02 via MOMO, bookmark #53 item 3 reworded after #55, merged with bookmark #54 item 3): when the approved change moves, the sheet gets a motion table, one row per element per property.
 
-| what moves | tier | curve | duration | interrupt | start | stagger | source | why |
-|---|---|---|---|---|---|---|---|---|
+| what moves | caption | tier | curve | duration | interrupt | start | stagger | source | why |
+|---|---|---|---|---|---|---|---|---|---|
 
 each motion row in a handoff spec has: what moves, tier (from the frequency tiers line), curve, duration, what happens if the person interrupts it, start (ms), stagger, source (where the number came from: a declared css value, a measured track, or read off frames), and one line saying why. a number nobody has measured yet is [TBD], never a guess. pick the curve by asking: entering or leaving the screen, ease-out. moving or morphing on screen, ease-in-out. a hover change, ease. constant motion (progress, a marquee), linear. when unsure, ease-out. never ease-in on app ui. reference numbers from emil's tables are starting points, not rules. this is for app screens. films choose by the beat.
+
+Caption column (technique caption): 3 to 10 words naming the mechanism, such as "today's pip fills with a firm spring" or "label crossfades from Claim to Claimed". Look words alone ("smooth", "delightful") fail. Run `/home/box/shared/skills-library/ui-motion-checks/technique-caption-lint.py spec.md` on the handoff before it goes to Maurice. Jose yes 2026-12-09 on Athena's pick card, heyyashd review. Source: heyyashd UI motion post, https://x.com/heyyashd/status/2130575302044827696, written in our own words.
 
 Source: emil kowalski skills pack, https://github.com/emilkowalski/skills commit f2a50de (MIT), and its docs at https://aiforui.dev/skills (catalog dated 2026-12-01), written in our own words. Source column and [TBD] rows: reanimate, https://github.com/NiazMorshed2007/reanimate commit 3f7a55a (MIT), written in our own words.
 
@@ -102,6 +106,17 @@ Source: emil kowalski UI skills pack, https://github.com/emilkowalski/skills com
 Motion proof report (read only): after jose approves a motion change and the builder ships it, capture the built motion and compare it to the approved spec rows (start, duration, easing family, travel). send a table of row, approved, measured, pass or fail, plus a side by side clip. no app edits. the builder fixes after jose approves the list. same browser capture guard (abort non-local requests, abort all writes). until a run of the opt-in element tracker is part of it, it covers css and web animations only; for javascript-driven motion use code-motion-film-tools/optin/snippets/element-tracker.js on a local page and optin/easing-fit.py. The clip follows the pair proof standard in rules.md "standing video checks".
 
 Source: reanimate, https://github.com/NiazMorshed2007/reanimate commit 3f7a55a (MIT), written in our own words.
+
+## Streak pop (design only, 2026-12-09)
+
+A proposed celebration for the day the practice streak goes up by one. Tier: rare, plays once per day. Design proof only, nothing in the app repo; it goes to Maurice only after Jose approves it.
+
+- Spec, beats and timings: /workspace/notes/athena/proof/2026-12-09-heyyashd-motion/idea7-piano-coach-streak-pop/streak-pop-motion-spec.md
+- Three entrance beats 150 ms apart, then one on tap: badge pops (spring damping ratio 0.8), Friday pip fills (1.0), the number rolls 4 to 5 like an odometer (1.0, clamped: numbers never overshoot), and on tap Claim crossfades to Claimed in 200 ms. Then everything holds still.
+- Piano Coach tokens only: #0c0c0e, zinc-900/800/700, #fafafa, streak green `--rh` #a3e635, Geist with tabular figures.
+- Proof: out/streak-pop-540x720-30fps.mp4 (check-video ALL PASS), out/streak-pop-still-phone.jpg, reviews/contact-sheet.jpg, reviews/checks.log (state swap, radii, counter lock, tells, overshoot all pass).
+
+Jose yes 2026-12-09 on Athena's pick card, heyyashd review. Source: heyyashd UI motion post, https://x.com/heyyashd/status/2130575302044827696, written in our own words.
 
 ## Not readable / open
 - look's raw image attachments were not opened; only the transcript text and notes were read.
