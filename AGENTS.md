@@ -3,8 +3,8 @@
 This repo is Athena's design rules, checklists, brand memory, and how-tos. Every agent that works here, including Grok Build cloud agents, follows pstack's poteto mode.
 
 ## Load pstack first
-- If the `poteto-mode` skill is available to you, load it (`/poteto-mode`) before anything else and follow it in full.
-- If it is not available, follow the rules below. They are copied from pstack's poteto-mode skill (pstack 0.15.46, github.com/cursor/plugins, `pstack/skills/poteto-mode`). In your final report, say which one you did.
+- Before anything else, look for pstack's poteto-mode skill file on your machine: `find ~/.cursor/plugins ~/.grok -path '*skills/poteto-mode/SKILL.md' 2>/dev/null | head -1`. If the file exists, read it in full by that path and follow it in full. It is hidden from your skill list on purpose (it is slash-command only), so a missing skill-list entry does not mean it is absent, and a `/poteto-mode` line in your prompt may arrive as plain text.
+- Only if that file does not exist, follow the rules below. They are copied from pstack's poteto-mode skill (pstack 0.15.46, github.com/cursor/plugins, `pstack/skills/poteto-mode`). In your final report, say which one you did and quote the path you read.
 
 ## Scope (Jose's rules, these win over everything below)
 - Do exactly what the brief asks. No extra features, no restyling, no "while I'm here" changes.
