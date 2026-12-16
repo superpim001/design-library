@@ -10,7 +10,7 @@ description: >-
 # apple design
 
 
-One place for Apple's design guidance as seven public skills wrote it down, with the numbers kept exact. Written in our own words; every rule names its source. Credits and links are in [references/sources.md](references/sources.md).
+One place for Apple's design guidance as seven public skills wrote it down, with the numbers kept exact. Written in our own words; every rule names its source. Credits and links are in [sources.md](sources.md).
 
 Source tags: **[justinwetch]** Apple HIG specs and measurements · **[dickwu]** HIG review with severity · **[emil]** fluid motion for the web · **[kemiljk-native]** native Apple UI contracts · **[wshobson]** iOS HIG and SwiftUI patterns · **[joe-bell]** web apps on Apple devices · **[kemiljk-aff]** interface affordances.
 
@@ -18,20 +18,20 @@ Source tags: **[justinwetch]** Apple HIG specs and measurements · **[dickwu]** 
 
 | file | covers |
 |---|---|
-| [references/foundations.md](references/foundations.md) | principles, layout, safe areas, targets, type and Dynamic Type, color, contrast, materials and Liquid Glass, dark mode, icons and SF Symbols, app icons, images, branding |
-| [references/components.md](references/components.md) | navigation, tab bars, sidebars, split views, toolbars, lists, search, settings, controls, modals, sheets, popovers, alerts, action sheets |
-| [references/motion.md](references/motion.md) | Apple motion rules, springs, interruptibility, momentum, gestures, haptics, reduced motion, feedback, loading, launch, onboarding |
-| [references/system-and-platforms.md](references/system-and-platforms.md) | iPhone Duo, tvOS, visionOS, watchOS, widgets, Live Activities, notifications, privacy, payments, drag and drop, frameworks, design heritage, code audit |
-| [references/macos.md](references/macos.md) | macOS design, windows, sidebar, toolbar, menu bar, menus, pointer, keyboard, focus, accessibility, affordances, writing |
-| [references/web-app.md](references/web-app.md) | head tags, icons, standalone mode, safe-area CSS, status bar and theme colour, Mac Add to Dock, install hint, startup images, iOS 26 notes, web conformance checklist |
-| [references/review.md](references/review.md) | review setup, severity scale, five lenses, topic checklist, report format |
-| [references/sources.md](references/sources.md) | authors, URLs, what was read in full |
+| [foundations.md](foundations.md) | principles, layout, safe areas, targets, type and Dynamic Type, color, contrast, materials and Liquid Glass, dark mode, icons and SF Symbols, app icons, images, branding |
+| [components.md](components.md) | navigation, tab bars, sidebars, split views, toolbars, lists, search, settings, controls, modals, sheets, popovers, alerts, action sheets |
+| [motion.md](motion.md) | Apple motion rules, springs, interruptibility, momentum, gestures, haptics, reduced motion, feedback, loading, launch, onboarding |
+| [system-and-platforms.md](system-and-platforms.md) | iPhone Duo, tvOS, visionOS, watchOS, widgets, Live Activities, notifications, privacy, payments, drag and drop, frameworks, design heritage, code audit |
+| [macos.md](macos.md) | macOS design, windows, sidebar, toolbar, menu bar, menus, pointer, keyboard, focus, accessibility, affordances, writing |
+| [web-app.md](web-app.md) | head tags, icons, standalone mode, safe-area CSS, status bar and theme colour, Mac Add to Dock, install hint, startup images, iOS 26 notes, web conformance checklist |
+| [review.md](review.md) | review setup, severity scale, five lenses, topic checklist, report format |
+| [sources.md](sources.md) | authors, URLs, what was read in full |
 
 ## how to use it
 
 1. Name the platform and the artifact. Pick the target-size rows for that platform; don't carry phone numbers onto a desktop screen or the reverse.
 2. Designing or mocking: read foundations, then the file for the platform (macos, web-app) and the topic files for what is on screen.
-3. Reviewing: follow references/review.md. Go through the five lenses in order, tag every finding, and write numbers, not adjectives.
+3. Reviewing: follow review.md. Go through the five lenses in order, tag every finding, and write numbers, not adjectives.
 4. Cite the source tag. If a number is a skill suggestion rather than Apple text, say so.
 
 ## the numbers to know first
@@ -56,7 +56,7 @@ Buttons: hit region at least 44x44 pt (60x60 pt in visionOS) [justinwetch, Butto
 
 **Springs** [emil]: damping 1.0 by default; about 0.8 only after a momentum gesture. Move/reposition 1.0 / 0.4; rotation 0.8 / 0.4; drawer/sheet 0.8 / 0.3 (damping / response).
 
-**System surfaces** [justinwetch; dickwu]: widget margins 16 pt (11 pt for tight groups), widget text generally 11 pt or larger. Live Activities ideally no longer than eight hours, animations at most 2 seconds, Lock Screen margin 14 pt; limited-width compact content fits a 28 pt circle. Home Screen quick actions up to four; App Shortcuts up to 10 per app. Detail in references/system-and-platforms.md.
+**System surfaces** [justinwetch; dickwu]: widget margins 16 pt (11 pt for tight groups), widget text generally 11 pt or larger. Live Activities ideally no longer than eight hours, animations at most 2 seconds, Lock Screen margin 14 pt; limited-width compact content fits a 28 pt circle. Home Screen quick actions up to four; App Shortcuts up to 10 per app. Detail in system-and-platforms.md.
 
 **Liquid Glass** [justinwetch]: functional layer only, never the content layer. Clear variant over bright content: consider a dark dimming layer at 35% opacity.
 
@@ -74,7 +74,7 @@ Show both, with credits, and say which you applied.
 
 ## review, short form
 
-Full process, lenses and checklist: references/review.md [dickwu].
+Full process, lenses and checklist: review.md [dickwu].
 - Severity: Critical (accessibility failures, unusable on some sizes, confusing convention breaks), High (real friction, poor contrast, looks foreign, templated), Medium (suboptimal patterns, small inconsistencies), Low (polish).
 - Lenses in order: accessibility, platform conventions, visual design and craft, interaction, content and writing.
 - Rating: Critical issues / Needs work / Good / Excellent.
@@ -90,7 +90,7 @@ Full process, lenses and checklist: references/review.md [dickwu].
 
 - Piano Coach is **desktop only for now** (Jose, 2026-12-16, via MOMO). Any Piano Coach use of this skill draws on the **macOS and web** parts only: macOS targets (28×28 pt default, 20×20 pt minimum), macOS type (13 pt default, 10 pt minimum), pointer, keyboard, focus, menus, window chrome, and the web-app rules. Never judge it at phone widths.
 - The locked Piano Coach look stays as it is: the cascade, the glowing strike line, and the 850 ms early/late/good pop. List these as "locked, kept", never as findings, even where an Apple rule (motion brief and rare on frequent interactions; glass or glow as affordance) would otherwise flag them. The 850 ms pop is a named exception to the 300 ms rule (Jose approved, "Yes, all three", relayed by MOMO 2026-12-16).
-- Proof from one desktop pass is in proof/apple-review-desktop.md.
+- Proof from one desktop pass is in /workspace/notes/athena/apple-design-draft/proof/apple-review-desktop.md.
 
 ## skipped from the sources
 
