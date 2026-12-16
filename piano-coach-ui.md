@@ -1,3 +1,5 @@
+> desktop only for now (jose 2026-12-16 via MOMO): use desktop sizes only for every critique, mockup and proof run here; ignore the 390 px phone steps below until jose says otherwise.
+
 # Piano Coach UI critique: carried over from the "look" bot (2026-10-31)
 
 Jose said yes (via MOMO, 2026-10-31) for Athena to take over UI critique of Piano Coach. look is only folded in, nothing deleted.

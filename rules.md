@@ -87,6 +87,7 @@
 
 ## Piano Coach UI critique (Athena, from 2026-10-31)
 Jose approved (via MOMO) that Athena takes over look's job. Notes and pointers: /home/box/shared/design-library/piano-coach-ui.md.
+- desktop only for now (jose 2026-12-16 via MOMO: "i dont want to focus on the piano app dor iphone! just desktop right now"): piano coach critiques, mockups and proof runs use desktop sizes (macOS/web, e.g. 1440 and 1280 wide) only. no phone widths or phone fixes for piano coach until jose says otherwise. other apps keep their phone checks.
 Same rules as look: short change list (change / leave alone), always mock options, nothing to Maurice before Jose approves that list.
 
 ## Piano Coach critique additions (Jose yes 2026-12-02 via MOMO, bookmark #48)
