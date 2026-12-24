@@ -1,0 +1,27 @@
+{
+  "n": 6,
+  "id": "push-in",
+  "term": "Push-in",
+  "category": "Camera moves",
+  "meaning": "The camera moves closer to the subject while the shot runs.",
+  "when_to_use": "To build attention on one thing, like the rocket before liftoff.",
+  "good": "Slow and steady, ending on the subject.",
+  "bad": "A fast or jerky move, or a push that ends on nothing.",
+  "brief_phrase": "camera move: slow push-in on the rocket, 3 s",
+  "aliases": [
+    "push in",
+    "dolly in",
+    "dolly-in"
+  ],
+  "related": [
+    "locked-off shot",
+    "tracking shot"
+  ],
+  "picture": "pictures/06-push-in.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-1745f397-0.5.jpg"
+  ],
+  "picture_note": "Existing frame, then a tighter crop of the same frame, labeled start and end.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

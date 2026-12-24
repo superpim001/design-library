@@ -1,0 +1,35 @@
+{
+  "n": 3,
+  "id": "camera-angle",
+  "term": "Camera angle",
+  "category": "Shots and framing",
+  "meaning": "Where the camera sits against the subject: eye level, low angle looking up, high angle looking down, or overhead.",
+  "when_to_use": "Pick the angle for the feeling. A low angle makes the rocket look tall. Overhead shows the layout.",
+  "good": "The angle matches the story beat, and the horizon stays level unless a tilt is asked for.",
+  "bad": "An angle that hides the subject, or a tilted horizon nobody asked for.",
+  "brief_phrase": "camera angle: low, looking up at the rocket",
+  "aliases": [
+    "low angle",
+    "high angle",
+    "eye level",
+    "overhead",
+    "bird's eye"
+  ],
+  "related": [
+    "shot size",
+    "tilt"
+  ],
+  "picture": "pictures/03-camera-angle.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled diagram drawn locally with PIL. The source frames have no low, high or overhead angle.",
+  "status": "approved",
+  "approval": {
+    "status": "approved",
+    "quote": "OK the 30 as is",
+    "date": "2026-12-09",
+    "timezone": "America/New_York",
+    "relayed": "relayed via MOMO",
+    "source": "Jose's pick on the Dec 9 card"
+  }
+}

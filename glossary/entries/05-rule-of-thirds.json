@@ -1,0 +1,33 @@
+{
+  "n": 5,
+  "id": "rule-of-thirds",
+  "term": "Rule of thirds",
+  "category": "Shots and framing",
+  "meaning": "Placing the subject a third of the way across the frame, not in the middle.",
+  "when_to_use": "When the subject looks or moves toward one side, leave space on that side.",
+  "good": "The subject sits on a third line, with open space where it faces.",
+  "bad": "The subject is dead center in every shot, or pushed to the edge with no reason.",
+  "brief_phrase": "composition: rule of thirds, rocket on the right third",
+  "aliases": [
+    "thirds"
+  ],
+  "related": [
+    "grid",
+    "whitespace"
+  ],
+  "picture": "pictures/05-rule-of-thirds.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-65c4dd9f-0.5.jpg"
+  ],
+  "picture_note": "Existing frame with the thirds grid drawn on top.",
+  "status": "approved",
+  "approval": {
+    "status": "approved",
+    "quote": "OK the 30 as is",
+    "date": "2026-12-09",
+    "timezone": "America/New_York",
+    "relayed": "relayed via MOMO",
+    "source": "Jose's pick on the Dec 9 card"
+  }
+}

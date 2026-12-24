@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "id": "rack-focus",
+  "term": "Rack focus",
+  "category": "Lens and focus",
+  "meaning": "Focus moves from one thing to another inside one shot. The sharp thing goes soft and the soft thing goes sharp.",
+  "when_to_use": "To move the viewer's eye from a near thing to the story thing without a cut. Here the countdown clock goes soft as the rocket comes into focus.",
+  "good": "One pull, 1 to 2 seconds, and the new sharp thing is what the story needs next.",
+  "bad": "Focus hunting back and forth, or a pull to something that does not matter.",
+  "brief_phrase": "focus: rack, clock (near) to rocket (far), 1.5 s",
+  "aliases": [
+    "rack",
+    "focus pull",
+    "focus"
+  ],
+  "related": [
+    "depth of field",
+    "aperture"
+  ],
+  "picture": "pictures/12-rack-focus.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/rack-1.jpg",
+    "sources/rack-3.jpg"
+  ],
+  "picture_note": "Mockup from the proposal sample. Blur was added in editing to a real After the Quiet frame.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

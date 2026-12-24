@@ -1,0 +1,23 @@
+{
+  "n": 23,
+  "id": "ducking",
+  "term": "Ducking",
+  "category": "Sound",
+  "meaning": "The music turns down while a voice plays, then back up.",
+  "when_to_use": "Whenever a voiceover or line of speech plays over music.",
+  "good": "The voice is clear, and the music dips and returns smoothly.",
+  "bad": "Music as loud as the voice, or a sudden jump in music level.",
+  "brief_phrase": "sound: duck music to half under the voiceover",
+  "aliases": [
+    "duck",
+    "audio ducking"
+  ],
+  "related": [
+    "sound design"
+  ],
+  "picture": "pictures/23-ducking.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled level chart of music dipping under a voice, drawn locally with PIL.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

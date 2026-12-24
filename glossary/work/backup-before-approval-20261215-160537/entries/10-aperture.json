@@ -1,0 +1,24 @@
+{
+  "n": 10,
+  "id": "aperture",
+  "term": "Aperture",
+  "category": "Lens and focus",
+  "meaning": "The opening in the lens that lets light in. A wide opening gives a shallow depth of field.",
+  "when_to_use": "Say it when the focus look matters. A wide aperture blurs the background. A narrow one keeps everything sharp.",
+  "good": "The aperture choice matches the depth of field asked for.",
+  "bad": "A blurred background in a shot that needs every detail sharp.",
+  "brief_phrase": "aperture: wide, shallow depth of field on the clock",
+  "aliases": [
+    "f-stop",
+    "lens opening"
+  ],
+  "related": [
+    "depth of field",
+    "bokeh"
+  ],
+  "picture": "pictures/10-aperture.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled diagram of a wide and a narrow lens opening, drawn locally with PIL.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

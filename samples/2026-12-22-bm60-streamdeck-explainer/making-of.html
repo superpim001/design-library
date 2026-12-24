@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>making-of · stream deck explainer</title>
+<style>html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#e9e3d6}svg{display:block}</style></head>
+<body>
+<svg id="s" width="720" height="1280" viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// making-of for the 3D explainer. The deck itself is a rendered 3D model, so it cannot be drawn stroke by stroke;
+// the sheet around it is: border and rules drawn on, title written in, the assembled render wiped in,
+// the exploded render wiped in, the three leader lines drawn on and their label chips filled, then the finished exploded frame held.
+const W=720, H=1280, DUR=14;
+const svg=document.getElementById('s'), NS='http://www.w3.org/2000/svg';
+const INK='#1f2430', BLUE='#2d4a7a', RULE='#9a917f', MUTED='#6f685b', PAPER='#e9e3d6';
+function E(tag, at, text){ const e=document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text!=null) e.textContent=text; svg.appendChild(e); return e; }
+const clamp01=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const seg=(t,a,b)=>ease(clamp01((t-a)/(b-a)));
+function P(d, p, attrs){ if (p<=0) return; E('path', Object.assign({d, fill:'none', pathLength:1, 'stroke-dasharray':'1 1', 'stroke-dashoffset':(1-p).toFixed(4)}, attrs)); }
+let clipN = 0;
+function wipeImage(href, x, y, w, h, p, opacity){
+  if (p<=0 || opacity<=0) return;
+  const id='c'+(clipN++);
+  const cp=document.createElementNS(NS,'clipPath'); cp.setAttribute('id', id);
+  const r=document.createElementNS(NS,'rect'); r.setAttribute('x',x); r.setAttribute('y',y); r.setAttribute('width', w*p); r.setAttribute('height', h); cp.appendChild(r);
+  let defs=svg.querySelector('defs'); if(!defs){ defs=document.createElementNS(NS,'defs'); svg.appendChild(defs); }
+  defs.appendChild(cp);
+  const im=document.createElementNS(NS,'image'); im.setAttribute('href', href); im.setAttribute('x',x); im.setAttribute('y',y); im.setAttribute('width',w); im.setAttribute('height',h);
+  im.setAttribute('clip-path','url(#'+id+')'); im.setAttribute('opacity', opacity); svg.appendChild(im);
+  // pencil edge leading the wipe
+  if (p<1) E('line',{x1:x+w*p, y1:y, x2:x+w*p, y2:y+h, stroke:BLUE, 'stroke-width':1.5, opacity:0.7});
+}
+
+// exploded still is 1280x720; crop the deck area (x 330..1256, y 70..660) and place it large
+const CROP={x:270, y:60, w:1000, h:610};
+function still(href, dx, dy, dw, opacity, wipe){
+  const sc = dw / CROP.w, dh = CROP.h * sc;
+  const id='k'+(clipN++);
+  const cp=document.createElementNS(NS,'clipPath'); cp.setAttribute('id', id);
+  const r=document.createElementNS(NS,'rect'); r.setAttribute('x',dx); r.setAttribute('y',dy); r.setAttribute('width', dw*wipe); r.setAttribute('height', dh); cp.appendChild(r);
+  let defs=svg.querySelector('defs'); if(!defs){ defs=document.createElementNS(NS,'defs'); svg.appendChild(defs); }
+  defs.appendChild(cp);
+  const g=document.createElementNS(NS,'g'); g.setAttribute('clip-path','url(#'+id+')'); g.setAttribute('opacity', opacity);
+  const im=document.createElementNS(NS,'image'); im.setAttribute('href', href);
+  im.setAttribute('x', dx - CROP.x*sc); im.setAttribute('y', dy - CROP.y*sc); im.setAttribute('width', 1280*sc); im.setAttribute('height', 720*sc);
+  g.appendChild(im); svg.appendChild(g);
+  if (wipe<1 && wipe>0) E('line',{x1:dx+dw*wipe, y1:dy, x2:dx+dw*wipe, y2:dy+dh, stroke:BLUE, 'stroke-width':1.5, opacity:0.7});
+  return {sc, dh};
+}
+
+function renderAt(t){
+  t=Math.max(0, Math.min(DUR, t));
+  svg.innerHTML='';
+  E('rect',{width:W, height:H, fill:PAPER});
+  const stage = t<1.6 ? 'sheet border' : t<3.2 ? 'title' : t<5.2 ? 'assembled deck' : t<7.4 ? 'exploded deck' : 'leaders and labels';
+  E('text',{x:44, y:64, 'font-family':'IBM Plex Mono, monospace','font-size':15,'letter-spacing':2, fill:MUTED}, 'MAKING-OF  ·  STREAM DECK EXPLAINER');
+  E('text',{x:676, y:64, 'font-family':'IBM Plex Mono, monospace','font-size':15,'letter-spacing':1.5, fill:BLUE, 'text-anchor':'end'}, stage.toUpperCase());
+
+  // 1. sheet border + rules
+  const pb = seg(t, 0.1, 1.4);
+  P('M 24 84 H 696 V 1256 H 24 Z', pb, {stroke:RULE,'stroke-width':1.2});
+  P('M 24 124 H 696', seg(t, 1.2, 1.7), {stroke:RULE,'stroke-width':1});
+  const ft = seg(t, 1.4, 1.8);
+  if (ft>0){
+    E('text',{x:44, y:110, 'font-family':'IBM Plex Mono, monospace','font-size':12,'letter-spacing':1.2, fill:BLUE, opacity:ft}, 'BENCH STUDY · athena-sd-001');
+    E('text',{x:676, y:110, 'font-family':'IBM Plex Mono, monospace','font-size':12,'letter-spacing':1.2, fill:'#4d4940','text-anchor':'end', opacity:ft}, 'SHEET 01');
+  }
+  // 2. title
+  const t1 = seg(t, 1.7, 2.6), t2 = seg(t, 2.2, 3.1), t3 = seg(t, 2.8, 3.4);
+  if (t1>0) E('text',{x:44, y:200, 'font-family':'IBM Plex Mono, monospace','font-size':13,'letter-spacing':1.6, fill:BLUE, opacity:t1}, 'APPLE MUSIC');
+  if (t1>0) E('text',{x:42, y:262, 'font-family':'Instrument Serif, serif','font-size':70, fill:INK, opacity:t1}, 'Stream Deck');
+  if (t2>0) E('text',{x:44, y:298, 'font-family':'Instrument Serif, serif','font-style':'italic','font-size':26, fill:'#3d3932', opacity:t2}, 'Fifteen keys. One body.');
+  if (t3>0) E('text',{x:44, y:330, 'font-family':'Inter, sans-serif','font-size':15, fill:'#4d4940', opacity:t3}, 'assembled  →  exploded with labels  →  reassembled');
+
+  // layout: assembled still on top, exploded still below
+  const AX=36, AY=352, AW=648;
+  const EX=36, EY=800, EW=648;
+  // 3. assembled render wiped in
+  const wa = seg(t, 3.4, 5.2);
+  const fadeA = 1; // assembled stays
+  if (wa>0){ still('stills/assembled-keyed.png', AX, AY, AW, 1, wa); }
+  const la = seg(t, 5.0, 5.4);
+  if (la>0) E('text',{x:AX, y:AY + CROP.h*AW/CROP.w + 26, 'font-family':'IBM Plex Mono, monospace','font-size':13,'letter-spacing':1.4, fill:'#4d4940', opacity:la}, '01  ASSEMBLED');
+  // 4. exploded render wiped in
+  const we = seg(t, 5.6, 7.4);
+  if (we>0){ still('stills/exploded-keyed.png', EX, EY, EW, 1, we); }
+  const le = seg(t, 7.2, 7.6);
+  if (le>0) E('text',{x:EX, y:EY + CROP.h*EW/CROP.w + 26, 'font-family':'IBM Plex Mono, monospace','font-size':13,'letter-spacing':1.4, fill:'#4d4940', opacity:le}, '02  EXPLODED');
+
+  // 5. leaders and label chips on the exploded still (positions mapped from the 1280x720 frame)
+  const sc = EW / CROP.w;
+  const M = (x, y) => [EX + (x - CROP.x) * sc, EY + (y - CROP.y) * sc];
+  const LBL = [
+    {title:'REAR STAND', sub:'prop, raked back', a:[394, 250], pts:[[375, 176],[375, 150]], chip:[300, 110]},
+    {title:'KEYS × 15', sub:'5 × 3, LCD under each', a:[909, 248], pts:[[980, 240],[1012, 240]], chip:[1018, 220]},
+    {title:'BODY', sub:'housing + key plate', a:[933, 472], pts:[[1064, 548],[1092, 548]], chip:[1098, 532]},
+  ];
+  LBL.forEach((L, i)=>{
+    const a0 = 7.6 + i*0.9;
+    const pl = seg(t, a0, a0+0.6);
+    const [ax, ay] = M(L.a[0], L.a[1]);
+    let d = 'M '+ax.toFixed(1)+' '+ay.toFixed(1);
+    L.pts.forEach(p=>{ const [x,y]=M(p[0],p[1]); d += ' L '+x.toFixed(1)+' '+y.toFixed(1); });
+    P(d, pl, {stroke:INK,'stroke-width':1.1, opacity:0.85});
+    if (pl>0) E('circle',{cx:ax, cy:ay, r:3, fill:PAPER, stroke:INK,'stroke-width':1.2});
+    const pc = seg(t, a0+0.5, a0+0.9);
+    if (pc>0){
+      const [cx, cy] = M(L.chip[0], L.chip[1]);
+      const w = 150*sc, h = 40*sc;
+      E('rect',{x:cx, y:cy, width:w, height:h, fill:'#f3eee3', stroke:'#b9b09d','stroke-width':0.8, opacity:pc});
+      E('rect',{x:cx, y:cy, width:3, height:h, fill:BLUE, opacity:pc});
+      E('text',{x:cx+12*sc, y:cy+17*sc, 'font-family':'IBM Plex Mono, monospace','font-size':13*sc,'font-weight':600,'letter-spacing':1.2, fill:INK, opacity:pc}, L.title);
+      E('text',{x:cx+12*sc, y:cy+32*sc, 'font-family':'Instrument Serif, serif','font-style':'italic','font-size':14*sc, fill:'#5d584d', opacity:pc}, L.sub);
+    }
+  });
+
+  // 6. finished frame: the full exploded frame with labels, held for the last ~1.3 s
+  const fin = 0; // end holds the finished making-of sheet (no letterboxed ending)
+}
+window.renderAt=renderAt; window.seek=renderAt; window.__dur=DUR;
+renderAt(0);
+</script>
+</body></html>

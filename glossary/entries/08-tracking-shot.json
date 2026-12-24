@@ -1,0 +1,34 @@
+{
+  "n": 8,
+  "id": "tracking-shot",
+  "term": "Tracking shot",
+  "category": "Camera moves",
+  "meaning": "The camera moves along with a moving subject.",
+  "when_to_use": "To stay with something that travels, like a satellite crossing the frame.",
+  "good": "The subject stays the same size and place in the frame while both move.",
+  "bad": "The camera lags behind or runs ahead of the subject.",
+  "brief_phrase": "camera move: tracking, follow the satellite left to right",
+  "aliases": [
+    "tracking",
+    "follow shot"
+  ],
+  "related": [
+    "push-in",
+    "tilt"
+  ],
+  "picture": "pictures/08-tracking-shot.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-e56a608a-3.jpg"
+  ],
+  "picture_note": "Existing drawn-look frame with the camera path and subject path drawn on, labeled.",
+  "status": "approved",
+  "approval": {
+    "status": "approved",
+    "quote": "OK the 30 as is",
+    "date": "2026-12-09",
+    "timezone": "America/New_York",
+    "relayed": "relayed via MOMO",
+    "source": "Jose's pick on the Dec 9 card"
+  }
+}

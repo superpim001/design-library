@@ -1,0 +1,28 @@
+{
+  "n": 1,
+  "id": "shot",
+  "term": "Shot",
+  "category": "Shots and framing",
+  "meaning": "One piece of film from one camera start to the next cut.",
+  "when_to_use": "Plan the film as a list of shots first. Each shot gets its own prompt, length and camera move.",
+  "good": "One clear subject and one action, held long enough to read on a phone.",
+  "bad": "Two actions fighting in one shot, or a cut before the viewer sees the subject.",
+  "brief_phrase": "shot 3: wide, pad at dusk, locked-off, 4 s",
+  "aliases": [
+    "single shot",
+    "take"
+  ],
+  "related": [
+    "shot size",
+    "pacing"
+  ],
+  "picture": "pictures/01-shot.jpg",
+  "picture_kind": "existing frame",
+  "picture_sources": [
+    "sources/f-1745f397-0.5.jpg",
+    "sources/f-1745f397-3.jpg",
+    "sources/f-1745f397-5.5.jpg"
+  ],
+  "picture_note": "Three frames from one After the Quiet clip (opening v4). No cut between them, so all three are one shot.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

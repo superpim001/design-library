@@ -1,0 +1,37 @@
+{
+  "n": 9,
+  "id": "locked-off-shot",
+  "term": "Locked-off shot",
+  "category": "Camera moves",
+  "meaning": "The camera stays still.",
+  "when_to_use": "When the action inside the frame is enough, like the countdown on the pad.",
+  "good": "No drift, shake or zoom. Only the subject moves.",
+  "bad": "A slow drift or shake that makes a still shot look unfinished.",
+  "brief_phrase": "camera move: locked-off, no drift",
+  "aliases": [
+    "locked off",
+    "locked-off",
+    "static shot",
+    "locked camera"
+  ],
+  "related": [
+    "push-in",
+    "shot"
+  ],
+  "picture": "pictures/09-locked-off-shot.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-1745f397-0.5.jpg",
+    "sources/f-1745f397-5.5.jpg"
+  ],
+  "picture_note": "Two frames from one clip with the frame edges marked fixed, labeled.",
+  "status": "approved",
+  "approval": {
+    "status": "approved",
+    "quote": "OK the 30 as is",
+    "date": "2026-12-09",
+    "timezone": "America/New_York",
+    "relayed": "relayed via MOMO",
+    "source": "Jose's pick on the Dec 9 card"
+  }
+}

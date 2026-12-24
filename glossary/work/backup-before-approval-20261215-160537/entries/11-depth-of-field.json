@@ -1,0 +1,29 @@
+{
+  "n": 11,
+  "id": "depth-of-field",
+  "term": "Depth of field",
+  "category": "Lens and focus",
+  "meaning": "How much of the picture, near to far, is sharp at once. Shallow means one sharp plane. Deep means everything sharp.",
+  "when_to_use": "Shallow separates the subject from the background. Deep keeps the whole scene readable.",
+  "good": "The sharp plane lands on the subject the story needs.",
+  "bad": "The subject is soft while the background is sharp.",
+  "brief_phrase": "depth of field: shallow, clock sharp, rocket soft",
+  "aliases": [
+    "dof",
+    "shallow depth of field",
+    "deep depth of field",
+    "deep focus"
+  ],
+  "related": [
+    "aperture",
+    "rack focus",
+    "bokeh"
+  ],
+  "picture": "pictures/11-depth-of-field.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-1745f397-0.5.jpg"
+  ],
+  "picture_note": "Existing frame, with blur added in code for the shallow version, labeled.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

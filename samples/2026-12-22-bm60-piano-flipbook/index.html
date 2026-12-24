@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ode to Joy flipbook · bookmark 60 idea 1</title>
+<style>
+  :root{--paper:#f1ece2;--ink:#1d1b18;--muted:#8a8175;--line:#d8d0c2;--acc:#d4542f}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:18px 16px 28px}
+  header{width:min(1280px,100%);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+  header .k{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:2px;color:var(--muted)}
+  header h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;margin:2px 0 0}
+  .stage{position:relative;width:min(1280px,100%);aspect-ratio:16/9;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .panel{width:min(1280px,100%);margin-top:14px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+  button{font:600 15px "Inter",sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+  button:active{background:var(--ink);color:var(--paper)}
+  .btns{display:flex;gap:8px}
+  .sliderwrap{display:flex;flex-direction:column;gap:6px}
+  input[type=range]{width:100%;accent-color:var(--acc);height:28px;margin:0}
+  .ticks{position:relative;height:18px;margin:0 8px}
+  .ticks i{position:absolute;top:0;width:1.5px;height:8px;background:var(--line)}
+  .ticks i.on{background:var(--acc);height:12px}
+  .readout{font-family:"IBM Plex Mono",monospace;font-size:18px;white-space:nowrap;text-align:right;min-width:170px}
+  .readout b{color:var(--acc);font-weight:500}
+  .readout span{display:block;font-family:"Inter",sans-serif;font-size:14px;color:#5d564c;margin-top:2px}
+  .help{width:min(1280px,100%);margin-top:12px;font-size:13px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+  .help kbd{font-family:"IBM Plex Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:#5d564c;background:#f7f3eb}
+  #scrollhint{font-family:"IBM Plex Mono",monospace;letter-spacing:1.5px}
+  @media (max-width:640px){
+    body{padding:12px 10px 20px}
+    .panel{grid-template-columns:1fr;gap:10px}
+    .readout{text-align:left;order:-1}
+    .btns{justify-content:space-between}
+    button{flex:1}
+  }
+</style></head>
+<body>
+<header>
+  <div><div class="k">BOOKMARK 60 · IDEA 1 · SCROLL / SLIDER FLIPBOOK</div><h1>step through the passage, forward or back</h1></div>
+  <div class="k" id="load">loading frames…</div>
+</header>
+<div class="stage" id="stage"><img id="img" alt="flipbook frame" draggable="false"></div>
+<div class="panel">
+  <div class="btns"><button id="prev" aria-label="previous frame">‹ prev</button><button id="next" aria-label="next frame">next ›</button></div>
+  <div class="sliderwrap">
+    <input type="range" id="slider" min="1" max="60" value="1" step="1" aria-label="frame">
+    <div class="ticks" id="ticks"></div>
+  </div>
+  <div class="readout">frame <b id="num">01</b> / 60<span id="step">bar 1 · E · finger 3</span></div>
+</div>
+<div class="help">
+  <span><kbd>←</kbd> <kbd>→</kbd> step one frame</span>
+  <span><kbd>shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> jump to the next note</span>
+  <span><kbd>home</kbd> <kbd>end</kbd> first / last</span>
+  <span id="scrollhint">SCROLL OVER THE PICTURE TO STEP</span>
+  <span>sample passage: Beethoven, “Ode to Joy”, opening, right hand</span>
+</div>
+<script>
+// Frames are the PNGs in ./frames/, rendered locally from frame.html. Everything is relative, so this works from the folder with no network.
+const NF = 60, PER = 4;
+const NOTES = [
+  {n:'E', f:3, bar:1},{n:'E', f:3, bar:1},{n:'F', f:4, bar:1},{n:'G', f:5, bar:1},
+  {n:'G', f:5, bar:2},{n:'F', f:4, bar:2},{n:'E', f:3, bar:2},{n:'D', f:2, bar:2},
+  {n:'C', f:1, bar:3},{n:'C', f:1, bar:3},{n:'D', f:2, bar:3},{n:'E', f:3, bar:3},
+  {n:'E', f:3, bar:4},{n:'D', f:2, bar:4},{n:'D', f:2, bar:4},
+];
+const src = i => 'frames/frame-' + String(i+1).padStart(2,'0') + '.png';
+const imgs = [];
+let loaded = 0;
+for (let i=0;i<NF;i++){ const im = new Image(); im.onload = im.onerror = () => { loaded++; document.getElementById('load').textContent = loaded<NF ? 'loading frames… '+loaded+' / '+NF : '60 frames · offline'; }; im.src = src(i); imgs.push(im); }
+
+let cur = 0;
+const img = document.getElementById('img'), slider = document.getElementById('slider');
+const ticks = document.getElementById('ticks');
+for (let k=0;k<NOTES.length;k++){ const t=document.createElement('i'); t.style.left = ((k*PER)/(NF-1)*100)+'%'; t.dataset.k=k; ticks.appendChild(t); }
+
+function show(i){
+  cur = Math.max(0, Math.min(NF-1, i|0));
+  img.src = src(cur);
+  slider.value = cur+1;
+  document.getElementById('num').textContent = String(cur+1).padStart(2,'0');
+  const k = Math.floor(cur/PER), nt = NOTES[k];
+  document.getElementById('step').textContent = 'note '+(k+1)+' / 15 · bar '+nt.bar+' · '+nt.n+' · finger '+nt.f;
+  [...ticks.children].forEach(t => t.classList.toggle('on', +t.dataset.k===k));
+  if (history.replaceState) history.replaceState(null, '', '#f='+(cur+1));
+}
+slider.addEventListener('input', () => show(+slider.value - 1));
+document.getElementById('prev').onclick = () => show(cur-1);
+document.getElementById('next').onclick = () => show(cur+1);
+addEventListener('keydown', e => {
+  if (e.key==='ArrowRight' || e.key==='ArrowDown'){ show(e.shiftKey ? (Math.floor(cur/PER)+1)*PER : cur+1); e.preventDefault(); }
+  else if (e.key==='ArrowLeft' || e.key==='ArrowUp'){ show(e.shiftKey ? (Math.ceil(cur/PER)-1)*PER : cur-1); e.preventDefault(); }
+  else if (e.key==='Home'){ show(0); e.preventDefault(); }
+  else if (e.key==='End'){ show(NF-1); e.preventDefault(); }
+});
+// scroll / swipe over the picture steps frames (the reference ties the frame to scroll)
+let acc = 0;
+document.getElementById('stage').addEventListener('wheel', e => {
+  e.preventDefault();
+  acc += e.deltaY;
+  const STEP = 40;
+  while (acc >= STEP){ show(cur+1); acc -= STEP; }
+  while (acc <= -STEP){ show(cur-1); acc += STEP; }
+}, {passive:false});
+const m = location.hash.match(/f=(\d+)/);
+show(m ? +m[1]-1 : 0);
+window.showFrame = n => show(n-1);
+</script>
+</body></html>

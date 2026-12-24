@@ -1,0 +1,37 @@
+{
+  "n": 18,
+  "id": "montage",
+  "term": "Montage",
+  "category": "Editing",
+  "meaning": "A run of short shots cut together to show time passing or to build one idea.",
+  "when_to_use": "To get from the ground to space to the whole country in seconds. Each shot gets about 0.5 to 1.5 seconds and shows one clear thing.",
+  "good": "One idea per shot, something that links them, and a clear last shot.",
+  "bad": "Shots that do not link, or each held too long, so it plays like a slideshow.",
+  "brief_phrase": "edit: montage, 4 shots, 0.75 s each, pad to liftoff to orbit to US at night",
+  "aliases": [
+    "montage sequence"
+  ],
+  "related": [
+    "match cut",
+    "cutaway",
+    "pacing"
+  ],
+  "picture": "pictures/18-montage.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-1745f397-0.5.jpg",
+    "sources/f-65c4dd9f-5.5.jpg",
+    "sources/f-beb398ff-3.jpg",
+    "sources/f-1235d506-3.jpg"
+  ],
+  "picture_note": "Mock order from the proposal sample, built from existing frames. Not an approved cut.",
+  "status": "approved",
+  "approval": {
+    "status": "approved",
+    "quote": "OK the 30 as is",
+    "date": "2026-12-09",
+    "timezone": "America/New_York",
+    "relayed": "relayed via MOMO",
+    "source": "Jose's pick on the Dec 9 card"
+  }
+}

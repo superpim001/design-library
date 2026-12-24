@@ -1,0 +1,26 @@
+{
+  "n": 4,
+  "id": "insert-shot",
+  "term": "Insert shot",
+  "category": "Shots and framing",
+  "meaning": "A close shot of one detail, such as a hand pressing a button or a clock.",
+  "when_to_use": "To show a small detail the story depends on, like the countdown clock reaching 0.",
+  "good": "The detail fills the frame and is sharp.",
+  "bad": "The detail is small, soft, or covered by another object.",
+  "brief_phrase": "insert shot: countdown clock, 0 in red, 1.5 s",
+  "aliases": [
+    "insert",
+    "detail shot"
+  ],
+  "related": [
+    "shot size",
+    "cutaway"
+  ],
+  "picture": "pictures/04-insert-shot.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-1745f397-0.5.jpg"
+  ],
+  "picture_note": "Crop of an existing frame onto the countdown clock, labeled.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

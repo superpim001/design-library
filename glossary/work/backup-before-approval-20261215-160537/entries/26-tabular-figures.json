@@ -1,0 +1,24 @@
+{
+  "n": 26,
+  "id": "tabular-figures",
+  "term": "Tabular figures",
+  "category": "Typography",
+  "meaning": "Digits that all have the same width, so a changing number does not move its neighbors.",
+  "when_to_use": "For countdowns, timers, prices and tables of numbers.",
+  "good": "The countdown digits stay in place as they change.",
+  "bad": "Proportional digits, so the number jumps sideways on every change.",
+  "brief_phrase": "type: tabular figures for the countdown clock",
+  "aliases": [
+    "tabular numbers",
+    "monospaced figures"
+  ],
+  "related": [
+    "kerning",
+    "type hierarchy"
+  ],
+  "picture": "pictures/26-tabular-figures.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled digit width sample, drawn locally with PIL.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

@@ -1,0 +1,31 @@
+{
+  "n": 25,
+  "id": "kerning",
+  "term": "Kerning",
+  "category": "Typography",
+  "meaning": "The space between single pairs of letters.",
+  "when_to_use": "In large titles and logos, where a loose or tight pair stands out.",
+  "good": "Even gaps between letters, with pairs like AV or To tightened.",
+  "bad": "A gap that makes one word look like two, or letters that touch.",
+  "brief_phrase": "type: tighten kerning on the AV pair in the title",
+  "aliases": [
+    "letter spacing",
+    "tracking (type)"
+  ],
+  "related": [
+    "type hierarchy"
+  ],
+  "picture": "pictures/25-kerning.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled letter pair sample, drawn locally with PIL.",
+  "status": "approved",
+  "approval": {
+    "status": "approved",
+    "quote": "OK the 30 as is",
+    "date": "2026-12-09",
+    "timezone": "America/New_York",
+    "relayed": "relayed via MOMO",
+    "source": "Jose's pick on the Dec 9 card"
+  }
+}

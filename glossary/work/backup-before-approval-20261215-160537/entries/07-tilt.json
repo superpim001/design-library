@@ -1,0 +1,26 @@
+{
+  "n": 7,
+  "id": "tilt",
+  "term": "Tilt",
+  "category": "Camera moves",
+  "meaning": "The camera turns up or down without moving.",
+  "when_to_use": "To follow something that rises or falls, like a rocket leaving the pad.",
+  "good": "The turn keeps the subject in frame from start to end.",
+  "bad": "The turn loses the subject, or starts and stops suddenly.",
+  "brief_phrase": "camera move: tilt up, follow the rocket off the top of frame",
+  "aliases": [
+    "tilt up",
+    "tilt down"
+  ],
+  "related": [
+    "camera angle",
+    "tracking shot"
+  ],
+  "picture": "pictures/07-tilt.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-65c4dd9f-5.5.jpg"
+  ],
+  "picture_note": "Existing liftoff frame with the camera's upward turn drawn on, labeled.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

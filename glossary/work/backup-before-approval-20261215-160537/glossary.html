@@ -1,0 +1,386 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<meta name=theme-color content="#10141b">
+<title>glossary</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#10141b;color:#e9edf3;font-family:'Noto Sans','DejaVu Sans',sans-serif;font-size:17px;line-height:1.45}
+main{max-width:430px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:34px;line-height:1.1;margin:4px 0 8px}
+.lead{color:#b9c3d3;margin:0 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+nav a{color:#e9edf3;background:#232a36;text-decoration:none;border-radius:999px;padding:6px 12px;font-size:15px;font-weight:700}
+h2{font-size:15px;letter-spacing:1.5px;text-transform:uppercase;color:#7f8ca3;margin:30px 0 10px}
+article{background:#161c26;border:1px solid #2a3342;border-radius:16px;padding:14px;margin:0 0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#232a36;color:#b9c3d3}
+h3{font-size:27px;line-height:1.15;margin:4px 0 6px}
+.mean{font-size:18px;margin:0 0 12px}
+img{width:100%;height:auto;display:block;border-radius:10px;background:#0b0e13}
+.cap{font-size:14px;color:#a9b4c6;margin:6px 0 10px}
+h4{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#7f8ca3;margin:14px 0 4px}
+p{margin:0}
+.gb{display:grid;grid-template-columns:1fr;gap:8px;margin-top:4px}
+.g,.b{border-radius:12px;padding:10px 12px;font-size:16px}
+.g{background:#0b3b27;border:2px solid #079455}
+.b{background:#4a1612;border:2px solid #D92D20}
+.g strong,.b strong{display:block;font-size:13px;letter-spacing:1.5px}
+code{display:block;font-family:'DejaVu Sans Mono',monospace;font-size:15px;background:#1c2330;padding:10px 12px;border-radius:10px;overflow-wrap:anywhere}
+.rel{font-size:15px;color:#b9c3d3;margin-top:10px}
+footer{color:#7f8ca3;font-size:14px;border-top:1px solid #2a3342;margin-top:24px;padding-top:12px}
+</style></head><body><main>
+<h1>glossary</h1>
+<p class=lead>30 film and design words, in list order. Each card has the meaning, when to use it, a picture, good and bad, and a phrase to put in a brief.</p>
+<nav>
+<a href="#shots-and-framing">shots and framing</a>
+<a href="#camera-moves">camera moves</a>
+<a href="#lens-and-focus">lens and focus</a>
+<a href="#light-and-color">light and color</a>
+<a href="#editing">editing</a>
+<a href="#sound">sound</a>
+<a href="#typography">typography</a>
+<a href="#layout">layout</a>
+<a href="#design-color">design color</a>
+</nav>
+<h2 id="shots-and-framing">shots and framing</h2>
+<article id="shot">
+<div class=chips><span class=chip>1 of 30</span><span class=chip>shots and framing</span></div>
+<h3>shot</h3>
+<p class=mean>One piece of film from one camera start to the next cut.</p>
+<img src="../pictures/01-shot.jpg" alt="Shot picture" loading=lazy>
+<p class=cap>existing frame. Three frames from one After the Quiet clip (opening v4). No cut between them, so all three are one shot.</p>
+<h4>when to use it</h4><p>Plan the film as a list of shots first. Each shot gets its own prompt, length and camera move.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>One clear subject and one action, held long enough to read on a phone.</div><div class=b><strong>BAD</strong>Two actions fighting in one shot, or a cut before the viewer sees the subject.</div></div>
+<h4>say it in a brief</h4><code>shot 3: wide, pad at dusk, locked-off, 4 s</code>
+<p class=rel>related: shot size, pacing &middot; also called: single shot, take</p>
+</article>
+<article id="shot-size">
+<div class=chips><span class=chip>2 of 30</span><span class=chip>shots and framing</span></div>
+<h3>shot size</h3>
+<p class=mean>How much of the subject fills the frame, from extreme wide to extreme close-up.</p>
+<img src="../pictures/02-shot-size.jpg" alt="Shot size picture" loading=lazy>
+<p class=cap>existing frame. Existing After the Quiet frames, from wide to closer.</p>
+<h4>when to use it</h4><p>Name it in every shot line. Wide shows where we are. Close shows what matters.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Sizes change between shots, so each cut gives new information.</div><div class=b><strong>BAD</strong>Every shot the same size, so the cuts feel like jumps.</div></div>
+<h4>say it in a brief</h4><code>shot size: wide, the whole pad and tower in frame</code>
+<p class=rel>related: shot, insert shot &middot; also called: framing, wide shot, close-up, close up, extreme wide, extreme close-up</p>
+</article>
+<article id="camera-angle">
+<div class=chips><span class=chip>3 of 30</span><span class=chip>shots and framing</span></div>
+<h3>camera angle</h3>
+<p class=mean>Where the camera sits against the subject: eye level, low angle looking up, high angle looking down, or overhead.</p>
+<img src="../pictures/03-camera-angle.jpg" alt="Camera angle picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled diagram drawn locally with PIL. The source frames have no low, high or overhead angle.</p>
+<h4>when to use it</h4><p>Pick the angle for the feeling. A low angle makes the rocket look tall. Overhead shows the layout.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The angle matches the story beat, and the horizon stays level unless a tilt is asked for.</div><div class=b><strong>BAD</strong>An angle that hides the subject, or a tilted horizon nobody asked for.</div></div>
+<h4>say it in a brief</h4><code>camera angle: low, looking up at the rocket</code>
+<p class=rel>related: shot size, tilt &middot; also called: low angle, high angle, eye level, overhead, bird&#x27;s eye</p>
+</article>
+<article id="insert-shot">
+<div class=chips><span class=chip>4 of 30</span><span class=chip>shots and framing</span></div>
+<h3>insert shot</h3>
+<p class=mean>A close shot of one detail, such as a hand pressing a button or a clock.</p>
+<img src="../pictures/04-insert-shot.jpg" alt="Insert shot picture" loading=lazy>
+<p class=cap>labeled local mockup. Crop of an existing frame onto the countdown clock, labeled.</p>
+<h4>when to use it</h4><p>To show a small detail the story depends on, like the countdown clock reaching 0.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The detail fills the frame and is sharp.</div><div class=b><strong>BAD</strong>The detail is small, soft, or covered by another object.</div></div>
+<h4>say it in a brief</h4><code>insert shot: countdown clock, 0 in red, 1.5 s</code>
+<p class=rel>related: shot size, cutaway &middot; also called: insert, detail shot</p>
+</article>
+<article id="rule-of-thirds">
+<div class=chips><span class=chip>5 of 30</span><span class=chip>shots and framing</span></div>
+<h3>rule of thirds</h3>
+<p class=mean>Placing the subject a third of the way across the frame, not in the middle.</p>
+<img src="../pictures/05-rule-of-thirds.jpg" alt="Rule of thirds picture" loading=lazy>
+<p class=cap>labeled local mockup. Existing frame with the thirds grid drawn on top.</p>
+<h4>when to use it</h4><p>When the subject looks or moves toward one side, leave space on that side.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The subject sits on a third line, with open space where it faces.</div><div class=b><strong>BAD</strong>The subject is dead center in every shot, or pushed to the edge with no reason.</div></div>
+<h4>say it in a brief</h4><code>composition: rule of thirds, rocket on the right third</code>
+<p class=rel>related: grid, whitespace &middot; also called: thirds</p>
+</article>
+<h2 id="camera-moves">camera moves</h2>
+<article id="push-in">
+<div class=chips><span class=chip>6 of 30</span><span class=chip>camera moves</span></div>
+<h3>push-in</h3>
+<p class=mean>The camera moves closer to the subject while the shot runs.</p>
+<img src="../pictures/06-push-in.jpg" alt="Push-in picture" loading=lazy>
+<p class=cap>labeled local mockup. Existing frame, then a tighter crop of the same frame, labeled start and end.</p>
+<h4>when to use it</h4><p>To build attention on one thing, like the rocket before liftoff.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Slow and steady, ending on the subject.</div><div class=b><strong>BAD</strong>A fast or jerky move, or a push that ends on nothing.</div></div>
+<h4>say it in a brief</h4><code>camera move: slow push-in on the rocket, 3 s</code>
+<p class=rel>related: locked-off shot, tracking shot &middot; also called: push in, dolly in, dolly-in</p>
+</article>
+<article id="tilt">
+<div class=chips><span class=chip>7 of 30</span><span class=chip>camera moves</span></div>
+<h3>tilt</h3>
+<p class=mean>The camera turns up or down without moving.</p>
+<img src="../pictures/07-tilt.jpg" alt="Tilt picture" loading=lazy>
+<p class=cap>labeled local mockup. Existing liftoff frame with the camera&#x27;s upward turn drawn on, labeled.</p>
+<h4>when to use it</h4><p>To follow something that rises or falls, like a rocket leaving the pad.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The turn keeps the subject in frame from start to end.</div><div class=b><strong>BAD</strong>The turn loses the subject, or starts and stops suddenly.</div></div>
+<h4>say it in a brief</h4><code>camera move: tilt up, follow the rocket off the top of frame</code>
+<p class=rel>related: camera angle, tracking shot &middot; also called: tilt up, tilt down</p>
+</article>
+<article id="tracking-shot">
+<div class=chips><span class=chip>8 of 30</span><span class=chip>camera moves</span></div>
+<h3>tracking shot</h3>
+<p class=mean>The camera moves along with a moving subject.</p>
+<img src="../pictures/08-tracking-shot.jpg" alt="Tracking shot picture" loading=lazy>
+<p class=cap>labeled local mockup. Existing drawn-look frame with the camera path and subject path drawn on, labeled.</p>
+<h4>when to use it</h4><p>To stay with something that travels, like a satellite crossing the frame.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The subject stays the same size and place in the frame while both move.</div><div class=b><strong>BAD</strong>The camera lags behind or runs ahead of the subject.</div></div>
+<h4>say it in a brief</h4><code>camera move: tracking, follow the satellite left to right</code>
+<p class=rel>related: push-in, tilt &middot; also called: tracking, follow shot</p>
+</article>
+<article id="locked-off-shot">
+<div class=chips><span class=chip>9 of 30</span><span class=chip>camera moves</span></div>
+<h3>locked-off shot</h3>
+<p class=mean>The camera stays still.</p>
+<img src="../pictures/09-locked-off-shot.jpg" alt="Locked-off shot picture" loading=lazy>
+<p class=cap>labeled local mockup. Two frames from one clip with the frame edges marked fixed, labeled.</p>
+<h4>when to use it</h4><p>When the action inside the frame is enough, like the countdown on the pad.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>No drift, shake or zoom. Only the subject moves.</div><div class=b><strong>BAD</strong>A slow drift or shake that makes a still shot look unfinished.</div></div>
+<h4>say it in a brief</h4><code>camera move: locked-off, no drift</code>
+<p class=rel>related: push-in, shot &middot; also called: locked off, locked-off, static shot, locked camera</p>
+</article>
+<h2 id="lens-and-focus">lens and focus</h2>
+<article id="aperture">
+<div class=chips><span class=chip>10 of 30</span><span class=chip>lens and focus</span></div>
+<h3>aperture</h3>
+<p class=mean>The opening in the lens that lets light in. A wide opening gives a shallow depth of field.</p>
+<img src="../pictures/10-aperture.jpg" alt="Aperture picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled diagram of a wide and a narrow lens opening, drawn locally with PIL.</p>
+<h4>when to use it</h4><p>Say it when the focus look matters. A wide aperture blurs the background. A narrow one keeps everything sharp.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The aperture choice matches the depth of field asked for.</div><div class=b><strong>BAD</strong>A blurred background in a shot that needs every detail sharp.</div></div>
+<h4>say it in a brief</h4><code>aperture: wide, shallow depth of field on the clock</code>
+<p class=rel>related: depth of field, bokeh &middot; also called: f-stop, lens opening</p>
+</article>
+<article id="depth-of-field">
+<div class=chips><span class=chip>11 of 30</span><span class=chip>lens and focus</span></div>
+<h3>depth of field</h3>
+<p class=mean>How much of the picture, near to far, is sharp at once. Shallow means one sharp plane. Deep means everything sharp.</p>
+<img src="../pictures/11-depth-of-field.jpg" alt="Depth of field picture" loading=lazy>
+<p class=cap>labeled local mockup. Existing frame, with blur added in code for the shallow version, labeled.</p>
+<h4>when to use it</h4><p>Shallow separates the subject from the background. Deep keeps the whole scene readable.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The sharp plane lands on the subject the story needs.</div><div class=b><strong>BAD</strong>The subject is soft while the background is sharp.</div></div>
+<h4>say it in a brief</h4><code>depth of field: shallow, clock sharp, rocket soft</code>
+<p class=rel>related: aperture, rack focus, bokeh &middot; also called: dof, shallow depth of field, deep depth of field, deep focus</p>
+</article>
+<article id="rack-focus">
+<div class=chips><span class=chip>12 of 30</span><span class=chip>lens and focus</span></div>
+<h3>rack focus</h3>
+<p class=mean>Focus moves from one thing to another inside one shot. The sharp thing goes soft and the soft thing goes sharp.</p>
+<img src="../pictures/12-rack-focus.jpg" alt="Rack focus picture" loading=lazy>
+<p class=cap>labeled local mockup. Mockup from the proposal sample. Blur was added in editing to a real After the Quiet frame.</p>
+<h4>when to use it</h4><p>To move the viewer&#x27;s eye from a near thing to the story thing without a cut. Here the countdown clock goes soft as the rocket comes into focus.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>One pull, 1 to 2 seconds, and the new sharp thing is what the story needs next.</div><div class=b><strong>BAD</strong>Focus hunting back and forth, or a pull to something that does not matter.</div></div>
+<h4>say it in a brief</h4><code>focus: rack, clock (near) to rocket (far), 1.5 s</code>
+<p class=rel>related: depth of field, aperture &middot; also called: rack, focus pull, focus</p>
+</article>
+<article id="bokeh">
+<div class=chips><span class=chip>13 of 30</span><span class=chip>lens and focus</span></div>
+<h3>bokeh</h3>
+<p class=mean>The soft, round blur of lights that are out of focus.</p>
+<img src="../pictures/13-bokeh.jpg" alt="Bokeh picture" loading=lazy>
+<p class=cap>labeled local mockup. Existing night frame with the city lights blurred into soft circles in code, labeled.</p>
+<h4>when to use it</h4><p>In night shots with shallow depth of field, where background lights turn into soft circles.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Round, even circles of light behind a sharp subject.</div><div class=b><strong>BAD</strong>Blur that smears the lights into streaks, or bokeh that covers the subject.</div></div>
+<h4>say it in a brief</h4><code>background: soft round bokeh from the pad lights</code>
+<p class=rel>related: depth of field, aperture</p>
+</article>
+<h2 id="light-and-color">light and color</h2>
+<article id="lighting-direction">
+<div class=chips><span class=chip>14 of 30</span><span class=chip>light and color</span></div>
+<h3>lighting direction</h3>
+<p class=mean>Where the main light comes from: front, side or back.</p>
+<img src="../pictures/14-lighting-direction.jpg" alt="Lighting direction picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled diagram of front, side and back light, drawn locally with PIL.</p>
+<h4>when to use it</h4><p>Name it in the shot line. Front light shows detail. Side light shows shape. Back light makes a silhouette or a bright edge.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>One clear main direction, the same across the shots of a scene.</div><div class=b><strong>BAD</strong>Light that comes from a different side in each shot of the same scene.</div></div>
+<h4>say it in a brief</h4><code>light: side light from camera left, warm</code>
+<p class=rel>related: golden hour, color grading &middot; also called: key light, light direction, front light, side light, backlight, back light</p>
+</article>
+<article id="golden-hour">
+<div class=chips><span class=chip>15 of 30</span><span class=chip>light and color</span></div>
+<h3>golden hour</h3>
+<p class=mean>The first hour after sunrise or the last hour before sunset, with warm, low, soft light.</p>
+<img src="../pictures/15-golden-hour.jpg" alt="Golden hour picture" loading=lazy>
+<p class=cap>labeled local mockup. Existing liftoff frame with a warm shift added in code, labeled as a mockup.</p>
+<h4>when to use it</h4><p>For warm, soft outdoor shots with long shadows.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Warm low light and long soft shadows, the same in every shot of the scene.</div><div class=b><strong>BAD</strong>Calling a shot golden hour when the light is high, blue or hard.</div></div>
+<h4>say it in a brief</h4><code>time: golden hour, warm low sun from camera right</code>
+<p class=rel>related: lighting direction, white balance &middot; also called: magic hour</p>
+</article>
+<article id="white-balance">
+<div class=chips><span class=chip>16 of 30</span><span class=chip>light and color</span></div>
+<h3>white balance</h3>
+<p class=mean>A camera setting that says what color of light counts as white, so white things look white.</p>
+<img src="../pictures/16-white-balance.jpg" alt="White balance picture" loading=lazy>
+<p class=cap>labeled local mockup. Mockup from the proposal sample. Color shifted in code on one real frame.</p>
+<h4>when to use it</h4><p>Pick one value for each scene and keep it, so cuts match. Change it on purpose to make a scene colder or warmer.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The same value in every shot of a scene, then color grading on top.</div><div class=b><strong>BAD</strong>Each shot made alone drifts. The two pad takes already differ: one leans blue, one leans purple.</div></div>
+<h4>say it in a brief</h4><code>white balance: neutral, white rocket body reads near grey-white, same in all pad shots</code>
+<p class=rel>related: color grading, golden hour &middot; also called: wb, color temperature</p>
+</article>
+<article id="color-grading">
+<div class=chips><span class=chip>17 of 30</span><span class=chip>light and color</span></div>
+<h3>color grading</h3>
+<p class=mean>Adjusting the colors of the finished shots so they match and carry a mood.</p>
+<img src="../pictures/17-color-grading.jpg" alt="Color grading picture" loading=lazy>
+<p class=cap>labeled local mockup. Existing frame with two grades added in code, labeled.</p>
+<h4>when to use it</h4><p>After the shots are made, to give the whole film one look.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Every shot in a scene shares one grade, and the mood fits the story.</div><div class=b><strong>BAD</strong>Shots that jump in color or brightness at each cut.</div></div>
+<h4>say it in a brief</h4><code>grade: warm dusk, orange sky, same in all pad shots</code>
+<p class=rel>related: white balance, accent color &middot; also called: grade, grading, color grade</p>
+</article>
+<h2 id="editing">editing</h2>
+<article id="montage">
+<div class=chips><span class=chip>18 of 30</span><span class=chip>editing</span></div>
+<h3>montage</h3>
+<p class=mean>A run of short shots cut together to show time passing or to build one idea.</p>
+<img src="../pictures/18-montage.jpg" alt="Montage picture" loading=lazy>
+<p class=cap>labeled local mockup. Mock order from the proposal sample, built from existing frames. Not an approved cut.</p>
+<h4>when to use it</h4><p>To get from the ground to space to the whole country in seconds. Each shot gets about 0.5 to 1.5 seconds and shows one clear thing.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>One idea per shot, something that links them, and a clear last shot.</div><div class=b><strong>BAD</strong>Shots that do not link, or each held too long, so it plays like a slideshow.</div></div>
+<h4>say it in a brief</h4><code>edit: montage, 4 shots, 0.75 s each, pad to liftoff to orbit to US at night</code>
+<p class=rel>related: match cut, cutaway, pacing &middot; also called: montage sequence</p>
+</article>
+<article id="match-cut">
+<div class=chips><span class=chip>19 of 30</span><span class=chip>editing</span></div>
+<h3>match cut</h3>
+<p class=mean>A cut that joins two shots by a shared shape, action or position.</p>
+<img src="../pictures/19-match-cut.jpg" alt="Match cut picture" loading=lazy>
+<p class=cap>labeled local mockup. Two existing frames with the shared round shape marked, labeled.</p>
+<h4>when to use it</h4><p>To move between places or times without losing the viewer, like the round countdown clock cutting to the round Earth.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The shared shape or action sits in the same place in both frames.</div><div class=b><strong>BAD</strong>A cut called a match cut where nothing lines up.</div></div>
+<h4>say it in a brief</h4><code>edit: match cut, clock circle to Earth circle, same center</code>
+<p class=rel>related: montage, cutaway &middot; also called: match-cut</p>
+</article>
+<article id="cutaway">
+<div class=chips><span class=chip>20 of 30</span><span class=chip>editing</span></div>
+<h3>cutaway</h3>
+<p class=mean>A brief shot away to something else, then back.</p>
+<img src="../pictures/20-cutaway.jpg" alt="Cutaway picture" loading=lazy>
+<p class=cap>labeled local mockup. Three existing frames in order main, away, back, labeled.</p>
+<h4>when to use it</h4><p>To show a reaction or a related detail, or to cover a jump in the main shot.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The cutaway adds something the main shot cannot show, then returns.</div><div class=b><strong>BAD</strong>A cutaway that has nothing to do with the scene.</div></div>
+<h4>say it in a brief</h4><code>edit: cutaway to the countdown clock, 1 s, then back to the pad</code>
+<p class=rel>related: insert shot, montage &middot; also called: cut away, cut-away</p>
+</article>
+<article id="pacing">
+<div class=chips><span class=chip>21 of 30</span><span class=chip>editing</span></div>
+<h3>pacing</h3>
+<p class=mean>How long each shot lasts and how fast the cuts come.</p>
+<img src="../pictures/21-pacing.jpg" alt="Pacing picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled timeline of slow and fast cuts, drawn locally with PIL.</p>
+<h4>when to use it</h4><p>Set it for the feeling. Slow shots build calm or tension. Fast cuts add energy.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Shot lengths follow the music and the story, with time to read each shot.</div><div class=b><strong>BAD</strong>Shots cut before the viewer can read them, or held so long the film drags.</div></div>
+<h4>say it in a brief</h4><code>pacing: slow build, 4 s shots, then fast cuts at liftoff</code>
+<p class=rel>related: montage, shot &middot; also called: rhythm, cutting pace</p>
+</article>
+<h2 id="sound">sound</h2>
+<article id="sound-design">
+<div class=chips><span class=chip>22 of 30</span><span class=chip>sound</span></div>
+<h3>sound design</h3>
+<p class=mean>The added sounds that are not music or speech, such as whooshes, clicks and ambience.</p>
+<img src="../pictures/22-sound-design.jpg" alt="Sound design picture" loading=lazy>
+<p class=cap>labeled local mockup. Existing frame with labeled sound cues drawn under it.</p>
+<h4>when to use it</h4><p>To make cuts, moves and actions feel real, like the rumble of liftoff.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Each sound lands on its action and fits the place.</div><div class=b><strong>BAD</strong>Sounds that arrive late, or a silent scene that should have ambience.</div></div>
+<h4>say it in a brief</h4><code>sound: low rumble at ignition, whoosh on each cut</code>
+<p class=rel>related: ducking, pacing &middot; also called: sfx, sound effects</p>
+</article>
+<article id="ducking">
+<div class=chips><span class=chip>23 of 30</span><span class=chip>sound</span></div>
+<h3>ducking</h3>
+<p class=mean>The music turns down while a voice plays, then back up.</p>
+<img src="../pictures/23-ducking.jpg" alt="Ducking picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled level chart of music dipping under a voice, drawn locally with PIL.</p>
+<h4>when to use it</h4><p>Whenever a voiceover or line of speech plays over music.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The voice is clear, and the music dips and returns smoothly.</div><div class=b><strong>BAD</strong>Music as loud as the voice, or a sudden jump in music level.</div></div>
+<h4>say it in a brief</h4><code>sound: duck music to half under the voiceover</code>
+<p class=rel>related: sound design &middot; also called: duck, audio ducking</p>
+</article>
+<h2 id="typography">typography</h2>
+<article id="type-hierarchy">
+<div class=chips><span class=chip>24 of 30</span><span class=chip>typography</span></div>
+<h3>type hierarchy</h3>
+<p class=mean>The order of importance shown by size, weight and color of text.</p>
+<img src="../pictures/24-type-hierarchy.jpg" alt="Type hierarchy picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled type sample, drawn locally with PIL.</p>
+<h4>when to use it</h4><p>On any screen or card with more than one line of text, so the eye reads the title first.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The title is clearly the biggest or boldest, and smaller text steps down in order.</div><div class=b><strong>BAD</strong>Every line the same size, so nothing leads.</div></div>
+<h4>say it in a brief</h4><code>type: title 40 px bold, body 18 px, caption 14 px grey</code>
+<p class=rel>related: whitespace, contrast ratio &middot; also called: hierarchy, typographic hierarchy</p>
+</article>
+<article id="kerning">
+<div class=chips><span class=chip>25 of 30</span><span class=chip>typography</span></div>
+<h3>kerning</h3>
+<p class=mean>The space between single pairs of letters.</p>
+<img src="../pictures/25-kerning.jpg" alt="Kerning picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled letter pair sample, drawn locally with PIL.</p>
+<h4>when to use it</h4><p>In large titles and logos, where a loose or tight pair stands out.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Even gaps between letters, with pairs like AV or To tightened.</div><div class=b><strong>BAD</strong>A gap that makes one word look like two, or letters that touch.</div></div>
+<h4>say it in a brief</h4><code>type: tighten kerning on the AV pair in the title</code>
+<p class=rel>related: type hierarchy &middot; also called: letter spacing, tracking (type)</p>
+</article>
+<article id="tabular-figures">
+<div class=chips><span class=chip>26 of 30</span><span class=chip>typography</span></div>
+<h3>tabular figures</h3>
+<p class=mean>Digits that all have the same width, so a changing number does not move its neighbors.</p>
+<img src="../pictures/26-tabular-figures.jpg" alt="Tabular figures picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled digit width sample, drawn locally with PIL.</p>
+<h4>when to use it</h4><p>For countdowns, timers, prices and tables of numbers.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The countdown digits stay in place as they change.</div><div class=b><strong>BAD</strong>Proportional digits, so the number jumps sideways on every change.</div></div>
+<h4>say it in a brief</h4><code>type: tabular figures for the countdown clock</code>
+<p class=rel>related: kerning, type hierarchy &middot; also called: tabular numbers, monospaced figures</p>
+</article>
+<h2 id="layout">layout</h2>
+<article id="grid">
+<div class=chips><span class=chip>27 of 30</span><span class=chip>layout</span></div>
+<h3>grid</h3>
+<p class=mean>The set of lines that keeps columns, gaps and edges lined up.</p>
+<img src="../pictures/27-grid.jpg" alt="Grid picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled grid layout, drawn locally with PIL.</p>
+<h4>when to use it</h4><p>On any layout with more than one element, so edges and gaps repeat.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Columns, gaps and margins share the same sizes across the page.</div><div class=b><strong>BAD</strong>Elements a few pixels off their neighbors, or a new gap size on every row.</div></div>
+<h4>say it in a brief</h4><code>layout: 4 column grid, 16 px gaps, 24 px margins</code>
+<p class=rel>related: whitespace, rule of thirds &middot; also called: layout grid, column grid</p>
+</article>
+<article id="whitespace">
+<div class=chips><span class=chip>28 of 30</span><span class=chip>layout</span></div>
+<h3>whitespace</h3>
+<p class=mean>The empty space around and between elements that lets the important thing stand out.</p>
+<img src="../pictures/28-whitespace.jpg" alt="Whitespace picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled layout pair, crowded and spaced, drawn locally with PIL.</p>
+<h4>when to use it</h4><p>Around titles, buttons and pictures, so each one is easy to find.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Clear space around the main element, and smaller gaps inside a group.</div><div class=b><strong>BAD</strong>Elements crowded edge to edge, or empty bands that look unfinished.</div></div>
+<h4>say it in a brief</h4><code>layout: 48 px whitespace above and below the title</code>
+<p class=rel>related: grid, type hierarchy &middot; also called: white space, negative space</p>
+</article>
+<h2 id="design-color">design color</h2>
+<article id="accent-color">
+<div class=chips><span class=chip>29 of 30</span><span class=chip>design color</span></div>
+<h3>accent color</h3>
+<p class=mean>One color saved for the one job that needs attention, such as the main button.</p>
+<img src="../pictures/29-accent-color.jpg" alt="Accent color picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled screen mockup with one accent, drawn locally with PIL.</p>
+<h4>when to use it</h4><p>On the main action or the one number that matters, and almost nowhere else.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>The accent appears once or twice per screen, on what matters most.</div><div class=b><strong>BAD</strong>The accent on many elements, so none of them stands out.</div></div>
+<h4>say it in a brief</h4><code>color: accent #F97316 on the main button only</code>
+<p class=rel>related: contrast ratio, color grading &middot; also called: accent, highlight color</p>
+</article>
+<article id="contrast-ratio">
+<div class=chips><span class=chip>30 of 30</span><span class=chip>design color</span></div>
+<h3>contrast ratio</h3>
+<p class=mean>How different in brightness two colors are, written as a number such as 4.5:1, which decides if text is readable.</p>
+<img src="../pictures/30-contrast-ratio.jpg" alt="Contrast ratio picture" loading=lazy>
+<p class=cap>labeled local mockup. Labeled text samples with measured contrast ratios, drawn locally.</p>
+<h4>when to use it</h4><p>Check it for every text and background pair, especially small text on a phone.</p>
+<h4>good and bad</h4><div class=gb><div class=g><strong>GOOD</strong>Body text at 4.5:1 or higher against its background.</div><div class=b><strong>BAD</strong>Grey text on a grey background, below 4.5:1, hard to read on a phone.</div></div>
+<h4>say it in a brief</h4><code>color: body text contrast ratio 4.5:1 or higher</code>
+<p class=rel>related: accent color, type hierarchy &middot; also called: contrast</p>
+</article>
+<footer>Pictures come from existing After the Quiet frames or labeled local mockups drawn on this computer. No AI generation.</footer>
+</main></body></html>

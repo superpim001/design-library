@@ -1,0 +1,34 @@
+{
+  "n": 22,
+  "id": "sound-design",
+  "term": "Sound design",
+  "category": "Sound",
+  "meaning": "The added sounds that are not music or speech, such as whooshes, clicks and ambience.",
+  "when_to_use": "To make cuts, moves and actions feel real, like the rumble of liftoff.",
+  "good": "Each sound lands on its action and fits the place.",
+  "bad": "Sounds that arrive late, or a silent scene that should have ambience.",
+  "brief_phrase": "sound: low rumble at ignition, whoosh on each cut",
+  "aliases": [
+    "sfx",
+    "sound effects"
+  ],
+  "related": [
+    "ducking",
+    "pacing"
+  ],
+  "picture": "pictures/22-sound-design.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-65c4dd9f-3.jpg"
+  ],
+  "picture_note": "Existing frame with labeled sound cues drawn under it.",
+  "status": "approved",
+  "approval": {
+    "status": "approved",
+    "quote": "OK the 30 as is",
+    "date": "2026-12-09",
+    "timezone": "America/New_York",
+    "relayed": "relayed via MOMO",
+    "source": "Jose's pick on the Dec 9 card"
+  }
+}

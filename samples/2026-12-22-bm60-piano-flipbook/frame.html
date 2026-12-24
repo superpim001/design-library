@@ -1,0 +1,189 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ode to joy flipbook frame</title>
+<style>
+  html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#f1ece2}
+  svg{display:block}
+  .serif{font-family:"Instrument Serif",serif}
+  .sans{font-family:"Inter",sans-serif}
+  .mono{font-family:"IBM Plex Mono",monospace}
+</style></head>
+<body>
+<svg id="s" width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf6"/><stop offset="1" stop-color="#eeeae1"/></linearGradient>
+    <linearGradient id="wkOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2603f"/><stop offset="1" stop-color="#c8472a"/></linearGradient>
+    <linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2926"/><stop offset="1" stop-color="#151412"/></linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#3a3024" flood-opacity="0.18"/></filter>
+  </defs>
+  <rect width="1280" height="720" fill="#f1ece2"/>
+  <g id="top"></g>
+  <g id="keys"></g>
+  <g id="cue"></g>
+  <g id="hand"></g>
+  <g id="strip"></g>
+</svg>
+<script>
+// ---------- sample passage: Beethoven, "Ode to Joy" (Symphony No. 9, 1824, public domain), opening, right hand ----------
+// notes and standard beginner right-hand fingering (1 = thumb ... 5 = little finger)
+const NOTES = [
+  {n:'E4', f:3, bar:1},{n:'E4', f:3, bar:1},{n:'F4', f:4, bar:1},{n:'G4', f:5, bar:1},
+  {n:'G4', f:5, bar:2},{n:'F4', f:4, bar:2},{n:'E4', f:3, bar:2},{n:'D4', f:2, bar:2},
+  {n:'C4', f:1, bar:3},{n:'C4', f:1, bar:3},{n:'D4', f:2, bar:3},{n:'E4', f:3, bar:3},
+  {n:'E4', f:3, bar:4},{n:'D4', f:2, bar:4},{n:'D4', f:2, bar:4},
+];
+const PER = 4;                 // flipbook frames per note
+const NF = NOTES.length * PER; // 60 frames
+window.__frames = NF;
+
+const INK='#1d1b18', MUTED='#8a8175', LINE='#d8d0c2', ACC='#d4542f', PAPER='#f1ece2';
+const svg = document.getElementById('s');
+const NS='http://www.w3.org/2000/svg';
+function el(tag, attrs, parent, text){ const e=document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text!=null) e.textContent=text; (parent||svg).appendChild(e); return e; }
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+
+// ---------- keyboard geometry: C4..B4 (one octave) ----------
+const WHITE = ['C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5','G5','A5','B5'];
+const BLACK = [['C#4',1],['D#4',2],['F#4',4],['G#4',5],['A#4',6],['C#5',8],['D#5',9],['F#5',11],['G#5',12],['A#5',13]];
+const KW = 56, KH = 236, KX = 72, KY = 272, GAP = 2.5;
+const BW = 34, BH = 146;
+const kx = i => KX + i * KW;
+function keyCenter(n){ const i = WHITE.indexOf(n); return kx(i) + KW/2; }
+
+function drawTop(fr, note){
+  const g = document.getElementById('top'); g.innerHTML='';
+  el('text',{x:72,y:62,class:'mono','font-size':15,'letter-spacing':2.2,fill:MUTED},g,'HOW TO PLAY THIS PIANO PART  ·  SAMPLE PASSAGE');
+  el('text',{x:70,y:124,class:'serif','font-size':64,fill:INK},g,'Ode to Joy');
+  el('text',{x:72,y:160,class:'sans','font-size':18,fill:'#5d564c'},g,'Beethoven · Symphony No. 9 · opening, right hand');
+  // frame counter pill (reference: "serve frame 46 / 79")
+  const px=760, py=40, pw=206, ph=46;
+  el('rect',{x:px,y:py,width:pw,height:ph,rx:23,fill:INK},g);
+  const t = el('text',{x:px+pw/2,y:py+30,class:'mono','font-size':21,fill:'#f4efe6','text-anchor':'middle'},g);
+  const a=document.createElementNS(NS,'tspan'); a.textContent='frame '; t.appendChild(a);
+  const b=document.createElementNS(NS,'tspan'); b.setAttribute('fill','#f2a182'); b.textContent=String(fr+1).padStart(2,'0'); t.appendChild(b);
+  const c=document.createElementNS(NS,'tspan'); c.textContent=' / '+NF; t.appendChild(c);
+  // step pill
+  const sx=984, sw=224;
+  el('rect',{x:sx,y:py,width:sw,height:ph,rx:23,fill:'none',stroke:INK,'stroke-width':1.5},g);
+  el('text',{x:sx+sw/2,y:py+30,class:'sans','font-size':19,'font-weight':600,fill:INK,'text-anchor':'middle'},g,
+     'bar '+note.bar+'  ·  '+note.n.replace('4','')+'  ·  finger '+note.f);
+}
+
+function drawKeys(idx, press){
+  const g = document.getElementById('keys'); g.innerHTML='';
+  const cur = NOTES[idx].n;
+  // case
+  el('rect',{x:KX-16,y:KY-18,width:WHITE.length*KW+32,height:KH+44,rx:14,fill:'#26231f',filter:'url(#sh)'},g);
+  WHITE.forEach((n,i)=>{
+    const on = n===cur;
+    const dy = on ? 4*press : 0;
+    el('rect',{x:kx(i)+GAP/2,y:KY+dy,width:KW-GAP,height:KH-dy,rx:6,fill:on?'url(#wkOn)':'url(#wk)'},g);
+    // note name at the bottom of each white key
+    el('text',{x:kx(i)+KW/2,y:KY+KH-20,class:'sans','font-size':on?38:34,'font-weight':on?700:600,fill:on?'#fff6ef':'#a39a8c','text-anchor':'middle'},g,n[0]);   // fix 1: bigger key letters (was 28 / 20)
+    if (n==='C4'||n==='C5') el('text',{x:kx(i)+KW/2,y:KY+KH-50,class:'mono','font-size':12,fill:on?'#ffd9cc':'#bdb4a6','text-anchor':'middle'},g,n);
+    if (on) el('circle',{cx:kx(i)+KW/2,cy:KY+KH-86,r:6,fill:'#fff6ef',opacity:0.9},g);
+  });
+  // front lip
+  el('rect',{x:KX-16,y:KY+KH+8,width:WHITE.length*KW+32,height:18,rx:6,fill:'#1b1916'},g);
+  BLACK.forEach(([n,i])=>{
+    const x = kx(i) - BW/2;
+    el('rect',{x:x,y:KY,width:BW,height:BH,rx:5,fill:'url(#bk)'},g);
+    el('rect',{x:x+5,y:KY+BH-12,width:BW-10,height:5,rx:2,fill:'#3a3733'},g);
+  });
+}
+
+// finger cue: a ring with the finger number that drops onto the key being played
+function drawCue(idx, p){
+  const g = document.getElementById('cue'); g.innerHTML='';
+  const note = NOTES[idx];
+  const cx = keyCenter(note.n);
+  const yTop = KY - 50, yHit = KY + BH - 4;   // lands just under the black keys, clear of the note letter
+  const y = yTop + (yHit - yTop) * easeOut(p);
+  // trail dots
+  for (let k=1;k<=3;k++){ const yy = y - k*16; if (yy > yTop-30) el('circle',{cx:cx,cy:yy,r:3,fill:ACC,opacity:0.18*p*(4-k)/3},g); }
+  el('circle',{cx:cx,cy:y,r:23,fill:PAPER,stroke:ACC,'stroke-width':3},g);
+  el('text',{x:cx,y:y+8,class:'sans','font-size':25,'font-weight':700,fill:ACC,'text-anchor':'middle'},g,String(note.f));
+  // small tag with the finger name, parked at the right end of the cue lane
+  const names={1:'thumb',2:'index',3:'middle',4:'ring',5:'little'};
+  el('text',{x:KX+WHITE.length*KW,y:KY-62,class:'mono','font-size':14,'letter-spacing':1.5,fill:MUTED,'text-anchor':'end'},g,'PLAY '+note.n+' WITH FINGER '+note.f+' · '+names[note.f].toUpperCase());
+}
+
+// right-hand diagram, palm down, fingers pointing at the keys
+function drawHand(idx){
+  const g = document.getElementById('hand'); g.innerHTML='';
+  const f = NOTES[idx].f;
+  const ox = 0, oy = 0;
+  g.setAttribute('transform','translate(906 262) scale(0.86)');
+  el('text',{x:ox+190,y:oy-8,class:'mono','font-size':14,'letter-spacing':2,fill:MUTED,'text-anchor':'middle'},g,'RIGHT HAND · FROM ABOVE');
+  const skin='#e9dccb', edge='#b9a892';
+  // palm
+  el('path',{d:'M '+(ox+62)+' '+(oy+150)+' C '+(ox+50)+' '+(oy+200)+' '+(ox+62)+' '+(oy+262)+' '+(ox+104)+' '+(oy+286)+
+    ' L '+(ox+252)+' '+(oy+286)+' C '+(ox+300)+' '+(oy+270)+' '+(ox+312)+' '+(oy+214)+' '+(ox+300)+' '+(oy+150)+' Z',
+    fill:skin,stroke:edge,'stroke-width':2},g);
+  // thumb (finger 1), on the left for the right hand seen from above
+  const th = f===1;
+  el('path',{d:'M '+(ox+78)+' '+(oy+176)+' C '+(ox+40)+' '+(oy+184)+' '+(ox+8)+' '+(oy+214)+' '+(ox+12)+' '+(oy+246)+
+    ' C '+(ox+16)+' '+(oy+274)+' '+(ox+50)+' '+(oy+276)+' '+(ox+66)+' '+(oy+252)+' C '+(ox+78)+' '+(oy+234)+' '+(ox+86)+' '+(oy+222)+' '+(ox+96)+' '+(oy+212)+' Z',
+    fill:th?ACC:skin,stroke:th?ACC:edge,'stroke-width':2,'stroke-linejoin':'round'},g);
+  el('text',{x:ox+42,y:oy+240,class:'sans','font-size':19,'font-weight':700,fill:th?'#fff':'#6d6256','text-anchor':'middle'},g,'1');
+  // fingers 2..5 left to right
+  const F = [ {n:2,x:ox+70,top:oy+62,w:46}, {n:3,x:ox+124,top:oy+34,w:48}, {n:4,x:ox+180,top:oy+56,w:46}, {n:5,x:ox+234,top:oy+104,w:40} ];
+  F.forEach(d=>{
+    const on = d.n===f;
+    const r = d.w/2;
+    el('path',{d:'M '+d.x+' '+(oy+170)+' L '+d.x+' '+(d.top+r)+' A '+r+' '+r+' 0 0 1 '+(d.x+d.w)+' '+(d.top+r)+' L '+(d.x+d.w)+' '+(oy+170)+' Z',
+      fill:on?ACC:skin,stroke:on?ACC:edge,'stroke-width':2},g);
+    el('circle',{cx:d.x+r,cy:d.top+r+8,r:6,fill:on?'#f6c3b2':'#dccdbb',opacity:0.9},g);
+    el('text',{x:d.x+r,y:oy+150,class:'sans','font-size':19,'font-weight':700,fill:on?'#fff':'#6d6256','text-anchor':'middle'},g,String(d.n));
+  });
+  // wrist
+  el('path',{d:'M '+(ox+118)+' '+(oy+286)+' L '+(ox+238)+' '+(oy+286)+' L '+(ox+232)+' '+(oy+322)+' L '+(ox+124)+' '+(oy+322)+' Z',fill:skin,stroke:edge,'stroke-width':2},g);
+  el('line',{x1:ox+112,y1:oy+286,x2:ox+244,y2:oy+286,stroke:skin,'stroke-width':4},g);
+  // legend of finger numbers
+  el('text',{x:ox+190,y:oy+352,class:'sans','font-size':16,fill:'#6d6256','text-anchor':'middle'},g,'1 thumb · 2 index · 3 middle');
+  el('text',{x:ox+190,y:oy+374,class:'sans','font-size':16,fill:'#6d6256','text-anchor':'middle'},g,'4 ring · 5 little');
+}
+
+// bottom strip: the 15 notes in 4 bars, current one marked (reference: TOSS / LOAD / STRIKE)
+function drawStrip(idx){
+  const g = document.getElementById('strip'); g.innerHTML='';
+  const y = 648;
+  el('line',{x1:72,y1:600,x2:1208,y2:600,stroke:LINE,'stroke-width':1.5},g);
+  const step = 60, barGap = 30;
+  let x = 72;
+  let bar = 1;
+  NOTES.forEach((nt,i)=>{
+    if (nt.bar!==bar){ // bar line
+      el('line',{x1:x+barGap/2-6,y1:y-30,x2:x+barGap/2-6,y2:y+22,stroke:LINE,'stroke-width':1.5},g);
+      x += barGap; bar = nt.bar;
+    }
+    const on = i===idx, past = i<idx;
+    if (i===0 || NOTES[i-1].bar!==nt.bar) el('text',{x:x+22,y:y-36,class:'mono','font-size':12,'letter-spacing':1.5,fill:MUTED,'text-anchor':'middle'},g,'BAR '+nt.bar);
+    if (on) el('rect',{x:x-4,y:y-28,width:52,height:58,rx:10,fill:INK},g);
+    el('text',{x:x+22,y:y+2,class:'serif','font-size':on?36:32,fill:on?'#f4efe6':(past?'#5d564c':'#a79e90'),'text-anchor':'middle'},g,nt.n[0]);
+    el('text',{x:x+22,y:y+25,class:'mono','font-size':22,fill:on?'#f2a182':'#a79e90','text-anchor':'middle'},g,String(nt.f));   // fix 1: bigger finger numbers (was 13 at y+22)
+    x += step;
+  });
+  el('text',{x:1208,y:y+2,class:'mono','font-size':14,'letter-spacing':1.5,fill:MUTED,'text-anchor':'end'},g,'NOTE '+(idx+1)+' / '+NOTES.length);
+  el('text',{x:1208,y:y+22,class:'mono','font-size':12,fill:'#a79e90','text-anchor':'end'},g,'small number = finger');
+}
+
+// pure function of the flipbook frame index
+function renderFrame(fr){
+  fr = Math.max(0, Math.min(NF-1, Math.round(fr)));
+  const idx = Math.floor(fr / PER), sub = fr % PER;
+  const press = clamp01((sub + 0.35) / 1.2);   // key goes down over the first frames of each note, then holds
+  drawTop(fr, NOTES[idx]);
+  drawKeys(idx, press);
+  drawCue(idx, sub / (PER - 1) * 0.0 + clamp01(sub / 1.5));
+  drawHand(idx);
+  drawStrip(idx);
+  window.__frame = fr;
+}
+window.renderFrame = renderFrame;
+window.NOTES = NOTES;
+const q = new URLSearchParams(location.search);
+renderFrame(q.has('f') ? +q.get('f') : 0);
+window.__ready = true;
+</script>
+</body></html>

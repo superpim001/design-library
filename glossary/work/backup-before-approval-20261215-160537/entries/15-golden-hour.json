@@ -1,0 +1,25 @@
+{
+  "n": 15,
+  "id": "golden-hour",
+  "term": "Golden hour",
+  "category": "Light and color",
+  "meaning": "The first hour after sunrise or the last hour before sunset, with warm, low, soft light.",
+  "when_to_use": "For warm, soft outdoor shots with long shadows.",
+  "good": "Warm low light and long soft shadows, the same in every shot of the scene.",
+  "bad": "Calling a shot golden hour when the light is high, blue or hard.",
+  "brief_phrase": "time: golden hour, warm low sun from camera right",
+  "aliases": [
+    "magic hour"
+  ],
+  "related": [
+    "lighting direction",
+    "white balance"
+  ],
+  "picture": "pictures/15-golden-hour.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-65c4dd9f-5.5.jpg"
+  ],
+  "picture_note": "Existing liftoff frame with a warm shift added in code, labeled as a mockup.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

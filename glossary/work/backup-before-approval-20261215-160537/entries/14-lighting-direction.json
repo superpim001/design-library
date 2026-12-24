@@ -1,0 +1,28 @@
+{
+  "n": 14,
+  "id": "lighting-direction",
+  "term": "Lighting direction",
+  "category": "Light and color",
+  "meaning": "Where the main light comes from: front, side or back.",
+  "when_to_use": "Name it in the shot line. Front light shows detail. Side light shows shape. Back light makes a silhouette or a bright edge.",
+  "good": "One clear main direction, the same across the shots of a scene.",
+  "bad": "Light that comes from a different side in each shot of the same scene.",
+  "brief_phrase": "light: side light from camera left, warm",
+  "aliases": [
+    "key light",
+    "light direction",
+    "front light",
+    "side light",
+    "backlight",
+    "back light"
+  ],
+  "related": [
+    "golden hour",
+    "color grading"
+  ],
+  "picture": "pictures/14-lighting-direction.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled diagram of front, side and back light, drawn locally with PIL.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

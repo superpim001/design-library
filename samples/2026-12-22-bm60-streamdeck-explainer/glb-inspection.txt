@@ -1,0 +1,9 @@
+idea2/streamdeck.glb  nodes: 64  meshes: 48
+top-level parts: ['body', 'keygrp_00', 'keygrp_01', 'keygrp_02', 'keygrp_03', 'keygrp_04', 'keygrp_05', 'keygrp_06', 'keygrp_07', 'keygrp_08', 'keygrp_09', 'keygrp_10', 'keygrp_11', 'keygrp_12', 'keygrp_13', 'keygrp_14', 'stand']
+body mesh primitives: 1 material: plastic #e9e9e7 roughness=0.55
+body: vertices 1978 triangles 2198
+body: connected components (welded by position): 1
+body: boundary edges (on only 1 triangle): 0  non-manifold edges: 0
+body: enclosed volume 163258 mm3 vs bounding box 118x84x17 = 168504 mm3 (a hollow shell would enclose far less)
+body: vertex heights present (mm): [0.0, 15.8, 16.0, 16.11, 16.4, 16.65, 16.84, 16.96, 17.0]
+reading: one closed solid. y 0..15.8 outer wall, top fillet 15.8..17, top face at 17 with 15 pockets 1.0 mm deep (floor at 16.0). no inner cavity, no seam, no separate top plate.

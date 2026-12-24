@@ -1,0 +1,32 @@
+{
+  "n": 28,
+  "id": "whitespace",
+  "term": "Whitespace",
+  "category": "Layout",
+  "meaning": "The empty space around and between elements that lets the important thing stand out.",
+  "when_to_use": "Around titles, buttons and pictures, so each one is easy to find.",
+  "good": "Clear space around the main element, and smaller gaps inside a group.",
+  "bad": "Elements crowded edge to edge, or empty bands that look unfinished.",
+  "brief_phrase": "layout: 48 px whitespace above and below the title",
+  "aliases": [
+    "white space",
+    "negative space"
+  ],
+  "related": [
+    "grid",
+    "type hierarchy"
+  ],
+  "picture": "pictures/28-whitespace.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled layout pair, crowded and spaced, drawn locally with PIL.",
+  "status": "approved",
+  "approval": {
+    "status": "approved",
+    "quote": "OK the 30 as is",
+    "date": "2026-12-09",
+    "timezone": "America/New_York",
+    "relayed": "relayed via MOMO",
+    "source": "Jose's pick on the Dec 9 card"
+  }
+}

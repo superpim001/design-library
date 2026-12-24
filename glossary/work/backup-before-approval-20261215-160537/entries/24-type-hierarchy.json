@@ -1,0 +1,24 @@
+{
+  "n": 24,
+  "id": "type-hierarchy",
+  "term": "Type hierarchy",
+  "category": "Typography",
+  "meaning": "The order of importance shown by size, weight and color of text.",
+  "when_to_use": "On any screen or card with more than one line of text, so the eye reads the title first.",
+  "good": "The title is clearly the biggest or boldest, and smaller text steps down in order.",
+  "bad": "Every line the same size, so nothing leads.",
+  "brief_phrase": "type: title 40 px bold, body 18 px, caption 14 px grey",
+  "aliases": [
+    "hierarchy",
+    "typographic hierarchy"
+  ],
+  "related": [
+    "whitespace",
+    "contrast ratio"
+  ],
+  "picture": "pictures/24-type-hierarchy.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled type sample, drawn locally with PIL.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

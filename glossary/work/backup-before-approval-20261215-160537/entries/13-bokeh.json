@@ -1,0 +1,23 @@
+{
+  "n": 13,
+  "id": "bokeh",
+  "term": "Bokeh",
+  "category": "Lens and focus",
+  "meaning": "The soft, round blur of lights that are out of focus.",
+  "when_to_use": "In night shots with shallow depth of field, where background lights turn into soft circles.",
+  "good": "Round, even circles of light behind a sharp subject.",
+  "bad": "Blur that smears the lights into streaks, or bokeh that covers the subject.",
+  "brief_phrase": "background: soft round bokeh from the pad lights",
+  "aliases": [],
+  "related": [
+    "depth of field",
+    "aperture"
+  ],
+  "picture": "pictures/13-bokeh.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-1235d506-3.jpg"
+  ],
+  "picture_note": "Existing night frame with the city lights blurred into soft circles in code, labeled.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

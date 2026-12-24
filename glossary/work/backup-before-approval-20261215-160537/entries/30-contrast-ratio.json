@@ -1,0 +1,23 @@
+{
+  "n": 30,
+  "id": "contrast-ratio",
+  "term": "Contrast ratio",
+  "category": "Design color",
+  "meaning": "How different in brightness two colors are, written as a number such as 4.5:1, which decides if text is readable.",
+  "when_to_use": "Check it for every text and background pair, especially small text on a phone.",
+  "good": "Body text at 4.5:1 or higher against its background.",
+  "bad": "Grey text on a grey background, below 4.5:1, hard to read on a phone.",
+  "brief_phrase": "color: body text contrast ratio 4.5:1 or higher",
+  "aliases": [
+    "contrast"
+  ],
+  "related": [
+    "accent color",
+    "type hierarchy"
+  ],
+  "picture": "pictures/30-contrast-ratio.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled text samples with measured contrast ratios, drawn locally.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

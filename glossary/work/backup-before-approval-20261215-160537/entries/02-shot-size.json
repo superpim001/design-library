@@ -1,0 +1,32 @@
+{
+  "n": 2,
+  "id": "shot-size",
+  "term": "Shot size",
+  "category": "Shots and framing",
+  "meaning": "How much of the subject fills the frame, from extreme wide to extreme close-up.",
+  "when_to_use": "Name it in every shot line. Wide shows where we are. Close shows what matters.",
+  "good": "Sizes change between shots, so each cut gives new information.",
+  "bad": "Every shot the same size, so the cuts feel like jumps.",
+  "brief_phrase": "shot size: wide, the whole pad and tower in frame",
+  "aliases": [
+    "framing",
+    "wide shot",
+    "close-up",
+    "close up",
+    "extreme wide",
+    "extreme close-up"
+  ],
+  "related": [
+    "shot",
+    "insert shot"
+  ],
+  "picture": "pictures/02-shot-size.jpg",
+  "picture_kind": "existing frame",
+  "picture_sources": [
+    "sources/f-beb398ff-3.jpg",
+    "sources/f-1745f397-0.5.jpg",
+    "sources/f-65c4dd9f-5.5.jpg"
+  ],
+  "picture_note": "Existing After the Quiet frames, from wide to closer.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

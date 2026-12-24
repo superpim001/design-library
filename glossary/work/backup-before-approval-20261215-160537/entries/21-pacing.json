@@ -1,0 +1,24 @@
+{
+  "n": 21,
+  "id": "pacing",
+  "term": "Pacing",
+  "category": "Editing",
+  "meaning": "How long each shot lasts and how fast the cuts come.",
+  "when_to_use": "Set it for the feeling. Slow shots build calm or tension. Fast cuts add energy.",
+  "good": "Shot lengths follow the music and the story, with time to read each shot.",
+  "bad": "Shots cut before the viewer can read them, or held so long the film drags.",
+  "brief_phrase": "pacing: slow build, 4 s shots, then fast cuts at liftoff",
+  "aliases": [
+    "rhythm",
+    "cutting pace"
+  ],
+  "related": [
+    "montage",
+    "shot"
+  ],
+  "picture": "pictures/21-pacing.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled timeline of slow and fast cuts, drawn locally with PIL.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

@@ -1,0 +1,27 @@
+{
+  "n": 17,
+  "id": "color-grading",
+  "term": "Color grading",
+  "category": "Light and color",
+  "meaning": "Adjusting the colors of the finished shots so they match and carry a mood.",
+  "when_to_use": "After the shots are made, to give the whole film one look.",
+  "good": "Every shot in a scene shares one grade, and the mood fits the story.",
+  "bad": "Shots that jump in color or brightness at each cut.",
+  "brief_phrase": "grade: warm dusk, orange sky, same in all pad shots",
+  "aliases": [
+    "grade",
+    "grading",
+    "color grade"
+  ],
+  "related": [
+    "white balance",
+    "accent color"
+  ],
+  "picture": "pictures/17-color-grading.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-65c4dd9f-0.5.jpg"
+  ],
+  "picture_note": "Existing frame with two grades added in code, labeled.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

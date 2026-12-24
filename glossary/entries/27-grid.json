@@ -1,0 +1,32 @@
+{
+  "n": 27,
+  "id": "grid",
+  "term": "Grid",
+  "category": "Layout",
+  "meaning": "The set of lines that keeps columns, gaps and edges lined up.",
+  "when_to_use": "On any layout with more than one element, so edges and gaps repeat.",
+  "good": "Columns, gaps and margins share the same sizes across the page.",
+  "bad": "Elements a few pixels off their neighbors, or a new gap size on every row.",
+  "brief_phrase": "layout: 4 column grid, 16 px gaps, 24 px margins",
+  "aliases": [
+    "layout grid",
+    "column grid"
+  ],
+  "related": [
+    "whitespace",
+    "rule of thirds"
+  ],
+  "picture": "pictures/27-grid.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [],
+  "picture_note": "Labeled grid layout, drawn locally with PIL.",
+  "status": "approved",
+  "approval": {
+    "status": "approved",
+    "quote": "OK the 30 as is",
+    "date": "2026-12-09",
+    "timezone": "America/New_York",
+    "relayed": "relayed via MOMO",
+    "source": "Jose's pick on the Dec 9 card"
+  }
+}

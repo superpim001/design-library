@@ -1,0 +1,58 @@
+== glossary-lint tests 2026-12-15 16:00:51 EST
+== expected hash check
+expected/expected-glossary.json: OK
+== suite: glossary + brief cases (test_glossary.py), real tool
+PASS expected-glossary.json is the pre-registered file
+PASS fixture alias-brief.txt unchanged since hashing
+PASS fixture empty-field-value.txt unchanged since hashing
+PASS fixture good-brief.txt unchanged since hashing
+PASS fixture mismatch-value.txt unchanged since hashing
+PASS fixture prose-unknown-ok.txt unchanged since hashing
+PASS fixture unknown-term-field.txt unchanged since hashing
+PASS Jose's 30-term list unchanged since hashing
+-- suite 1: glossary checks
+PASS good-glossary: exit 0, failed checks none (got exit 0, failed checks none)
+PASS bad-29-entries: exit 1, failed checks ['G1'] (got exit 1, failed checks ['G1'])
+PASS bad-order-swapped: exit 1, failed checks ['G1'] (got exit 1, failed checks ['G1'])
+PASS bad-missing-brief-phrase: exit 1, failed checks ['G2'] (got exit 1, failed checks ['G2'])
+FAIL bad-picture-missing: exit 1, failed checks ['G3'] (got exit 1, failed checks ['G3', 'G6'])
+PASS bad-generated-picture-kind: exit 1, failed checks ['G3'] (got exit 1, failed checks ['G3'])
+PASS bad-duplicate-alias: exit 1, failed checks ['G4'] (got exit 1, failed checks ['G4'])
+PASS bad-md-missing-term: exit 1, failed checks ['G5'] (got exit 1, failed checks ['G5'])
+PASS bad-page-missing-picture: exit 1, failed checks ['G6'] (got exit 1, failed checks ['G6'])
+-- suite 2: brief checks
+PASS good-brief: exit 0, flagged none (got exit 0, flagged none)
+PASS alias-brief: exit 0, flagged none (got exit 0, flagged none)
+PASS prose-unknown-ok: exit 0, flagged none (got exit 0, flagged none)
+PASS unknown-term-field: exit 1, flagged ['B3'] (got exit 1, flagged ['B3'])
+PASS empty-field-value: exit 1, flagged ['B1'] (got exit 1, flagged ['B1'])
+PASS mismatch-value: exit 1, flagged ['B2'] (got exit 1, flagged ['B2'])
+RESULT: 22 passed, 1 failed, 23 total
+== stub control: the same suite against a tool that always says PASS (must FAIL)
+PASS expected-glossary.json is the pre-registered file
+PASS fixture alias-brief.txt unchanged since hashing
+PASS fixture empty-field-value.txt unchanged since hashing
+PASS fixture good-brief.txt unchanged since hashing
+PASS fixture mismatch-value.txt unchanged since hashing
+PASS fixture prose-unknown-ok.txt unchanged since hashing
+PASS fixture unknown-term-field.txt unchanged since hashing
+PASS Jose's 30-term list unchanged since hashing
+-- suite 1: glossary checks
+PASS good-glossary: exit 0, failed checks none (got exit 0, failed checks none)
+FAIL bad-29-entries: exit 1, failed checks ['G1'] (got exit 0, failed checks none)
+FAIL bad-order-swapped: exit 1, failed checks ['G1'] (got exit 0, failed checks none)
+FAIL bad-missing-brief-phrase: exit 1, failed checks ['G2'] (got exit 0, failed checks none)
+FAIL bad-picture-missing: exit 1, failed checks ['G3'] (got exit 0, failed checks none)
+FAIL bad-generated-picture-kind: exit 1, failed checks ['G3'] (got exit 0, failed checks none)
+FAIL bad-duplicate-alias: exit 1, failed checks ['G4'] (got exit 0, failed checks none)
+FAIL bad-md-missing-term: exit 1, failed checks ['G5'] (got exit 0, failed checks none)
+FAIL bad-page-missing-picture: exit 1, failed checks ['G6'] (got exit 0, failed checks none)
+-- suite 2: brief checks
+PASS good-brief: exit 0, flagged none (got exit 0, flagged none)
+PASS alias-brief: exit 0, flagged none (got exit 0, flagged none)
+PASS prose-unknown-ok: exit 0, flagged none (got exit 0, flagged none)
+FAIL unknown-term-field: exit 1, flagged ['B3'] (got exit 0, flagged none)
+FAIL empty-field-value: exit 1, flagged ['B1'] (got exit 0, flagged none)
+FAIL mismatch-value: exit 1, flagged ['B2'] (got exit 0, flagged none)
+RESULT: 12 passed, 11 failed, 23 total
+OVERALL: FAIL (real exit 1, stub exit 1; the stub must fail)

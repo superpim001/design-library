@@ -1,0 +1,7 @@
+shot size: wide, the whole pad in frame
+camera move: push-in
+focus: rack focus, clock to rocket, 1.5 s
+white balance: neutral, same in all pad shots
+edit: montage, 4 shots, 0.75 s each
+---
+The rocket lifts and the camera follows it up. Dutch angle is only in this prose line.

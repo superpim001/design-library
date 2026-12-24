@@ -1,0 +1,1 @@
+hashed-at: 2026-12-15 15:56:20 EST. expected-glossary.json, the 6 brief fixtures and Jose's 30-term list were hashed before glossary-lint.py was written and before any run. The glossary folder did not exist before this run (no earlier entries, pictures, tests, hashes or logs were found on the box or on Jose's Mac drive).

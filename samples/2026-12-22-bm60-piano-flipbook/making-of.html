@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>making-of · ode to joy flipbook</title>
+<style>
+  html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#f1ece2}
+  svg{display:block}
+</style></head>
+<body>
+<svg id="s" width="720" height="1280" viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// making-of: the key frame (flipbook frame 17) rebuilt as ordered strokes on a 9:16 sheet:
+// paper guides -> case -> white keys -> black keys -> note letters -> lit key -> finger cue -> hand -> strip -> titles, then the finished frame held.
+const W=720, H=1280, DUR=14;
+const svg=document.getElementById('s'), NS='http://www.w3.org/2000/svg';
+const INK='#1d1b18', MUTED='#8a8175', LINE='#d8d0c2', ACC='#d4542f', PAPER='#f1ece2';
+function E(tag, at, text){ const e=document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text!=null) e.textContent=text; svg.appendChild(e); return e; }
+const clamp01=x=>Math.max(0,Math.min(1,x));
+const ease=x=>x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+// progress of a stroke within [a,b]
+const seg=(t,a,b)=>ease(clamp01((t-a)/(b-a)));
+function drawPath(d, p, attrs){ if (p<=0) return; const e=E('path', Object.assign({d, fill:'none', pathLength:1, 'stroke-dasharray':'1 1', 'stroke-dashoffset':(1-p).toFixed(4)}, attrs)); return e; }
+function rectPath(x,y,w,h,r){ return 'M '+(x+r)+' '+y+' H '+(x+w-r)+' A '+r+' '+r+' 0 0 1 '+(x+w)+' '+(y+r)+' V '+(y+h-r)+' A '+r+' '+r+' 0 0 1 '+(x+w-r)+' '+(y+h)+' H '+(x+r)+' A '+r+' '+r+' 0 0 1 '+x+' '+(y+h-r)+' V '+(y+r)+' A '+r+' '+r+' 0 0 1 '+(x+r)+' '+y+' Z'; }
+
+// keyboard geometry (frame coords), placed on the sheet scaled
+const WHITE=['C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5','G5','A5','B5'];
+const BLACK=[['C#4',1],['D#4',2],['F#4',4],['G#4',5],['A#4',6],['C#5',8],['D#5',9],['F#5',11],['G#5',12],['A#5',13]];
+const KW=56, KH=236, KX=72, KY=272, GAP=2.5, BW=34, BH=146;
+const NOTES=[['E',3,1],['E',3,1],['F',4,1],['G',5,1],['G',5,2],['F',4,2],['E',3,2],['D',2,2],['C',1,3],['C',1,3],['D',2,3],['E',3,3],['E',3,4],['D',2,4],['D',2,4]];
+const CUR=4; // note 5 = G, finger 5 (flipbook frame 17)
+
+function keyboard(t, ox, oy, sc){
+  const g0 = document.createElementNS(NS,'g'); g0.setAttribute('transform','translate('+ox+' '+oy+') scale('+sc+')'); svg.appendChild(g0);
+  const A=(tag,at,text)=>{ const e=document.createElementNS(NS,tag); for (const k in at) e.setAttribute(k,at[k]); if(text!=null) e.textContent=text; g0.appendChild(e); return e; };
+  const P=(d,p,at)=>{ if(p<=0) return; A('path', Object.assign({d, fill:'none', pathLength:1, 'stroke-dasharray':'1 1', 'stroke-dashoffset':(1-p).toFixed(4)}, at)); };
+  // case outline then fill
+  const pc = seg(t, 1.0, 2.2);
+  P(rectPath(KX-16, KY-18, WHITE.length*KW+32, KH+44, 14), pc, {stroke:'#26231f','stroke-width':3});
+  const fc = seg(t, 2.2, 2.7);
+  if (fc>0) A('rect',{x:KX-16,y:KY-18,width:WHITE.length*KW+32,height:KH+44,rx:14,fill:'#26231f',opacity:fc});
+  // white keys, left to right
+  WHITE.forEach((n,i)=>{
+    const a = 2.7 + i*0.16, p = seg(t, a, a+0.35);
+    const x = KX + i*KW + GAP/2;
+    P(rectPath(x, KY, KW-GAP, KH, 6), p, {stroke:'#8a8175','stroke-width':2});
+    const f = seg(t, a+0.25, a+0.5);
+    if (f>0) A('rect',{x, y:KY, width:KW-GAP, height:KH, rx:6, fill:'#f7f5ef', stroke:'#d8d0c2','stroke-width':1, opacity:f});
+  });
+  // black keys
+  BLACK.forEach(([n,i],k)=>{
+    const a = 5.2 + k*0.12, p = seg(t, a, a+0.3);
+    const x = KX + i*KW - BW/2;
+    P(rectPath(x, KY, BW, BH, 5), p, {stroke:INK,'stroke-width':2});
+    const f = seg(t, a+0.2, a+0.45);
+    if (f>0) A('rect',{x, y:KY, width:BW, height:BH, rx:5, fill:'#1c1a18', opacity:f});
+  });
+  // note letters
+  WHITE.forEach((n,i)=>{
+    const a = 6.5 + i*0.05, f = seg(t, a, a+0.3);
+    if (f>0) A('text',{x:KX+i*KW+KW/2, y:KY+KH-20, 'font-family':'Inter, sans-serif','font-size':20,'font-weight':500, fill:'#a39a8c','text-anchor':'middle', opacity:f}, n[0]);
+  });
+  // lit key G4 (index 4) filled in colour
+  const lit = seg(t, 7.4, 8.0);
+  if (lit>0){
+    const i=4, x=KX+i*KW+GAP/2;
+    A('rect',{x, y:KY, width:KW-GAP, height:KH, rx:6, fill:'#d4542f', opacity:lit});
+    A('text',{x:KX+i*KW+KW/2, y:KY+KH-20, 'font-family':'Inter, sans-serif','font-size':28,'font-weight':700, fill:'#fff6ef','text-anchor':'middle', opacity:lit}, 'G');
+  }
+  // finger cue ring with 5, drawn as a circle stroke
+  const cx = KX + 4*KW + KW/2, cy = KY + BH - 4;
+  const pr = seg(t, 8.0, 8.6);
+  P('M '+cx+' '+(cy-23)+' A 23 23 0 1 1 '+(cx-0.01)+' '+(cy-23), pr, {stroke:ACC,'stroke-width':3});
+  const fr = seg(t, 8.4, 8.8);
+  if (fr>0){ A('circle',{cx, cy, r:21.5, fill:PAPER, opacity:fr}); A('text',{x:cx, y:cy+8, 'font-family':'Inter, sans-serif','font-size':25,'font-weight':700, fill:ACC,'text-anchor':'middle', opacity:fr}, '5'); }
+  return A;
+}
+
+function hand(t){
+  // right-hand diagram, drawn as outlines then filled
+  const g=document.createElementNS(NS,'g'); g.setAttribute('transform','translate(198 760) scale(0.95)'); svg.appendChild(g);
+  const A=(tag,at,text)=>{ const e=document.createElementNS(NS,tag); for (const k in at) e.setAttribute(k,at[k]); if(text!=null) e.textContent=text; g.appendChild(e); return e; };
+  const P=(d,p,at)=>{ if(p<=0) return; A('path', Object.assign({d, fill:'none', pathLength:1, 'stroke-dasharray':'1 1', 'stroke-dashoffset':(1-p).toFixed(4)}, at)); };
+  const skin='#e9dccb', edge='#b9a892';
+  const palm='M 62 150 C 50 200 62 262 104 286 L 252 286 C 300 270 312 214 300 150 Z';
+  const thumb='M 78 176 C 40 184 8 214 12 246 C 16 274 50 276 66 252 C 78 234 86 222 96 212 Z';
+  const F=[{n:2,x:70,top:62,w:46},{n:3,x:124,top:34,w:48},{n:4,x:180,top:56,w:46},{n:5,x:234,top:104,w:40}];
+  const pp = seg(t, 8.8, 9.5); P(palm, pp, {stroke:edge,'stroke-width':2.5});
+  F.forEach((d,k)=>{ const r=d.w/2; const path='M '+d.x+' 170 L '+d.x+' '+(d.top+r)+' A '+r+' '+r+' 0 0 1 '+(d.x+d.w)+' '+(d.top+r)+' L '+(d.x+d.w)+' 170 Z';
+    P(path, seg(t, 9.3+k*0.15, 9.7+k*0.15), {stroke:edge,'stroke-width':2.5}); });
+  P(thumb, seg(t, 9.9, 10.3), {stroke:edge,'stroke-width':2.5});
+  const fill = seg(t, 10.3, 10.8);
+  if (fill>0){
+    A('path',{d:palm, fill:skin, stroke:edge,'stroke-width':2, opacity:fill});
+    F.forEach(d=>{ const r=d.w/2, on=d.n===5; A('path',{d:'M '+d.x+' 170 L '+d.x+' '+(d.top+r)+' A '+r+' '+r+' 0 0 1 '+(d.x+d.w)+' '+(d.top+r)+' L '+(d.x+d.w)+' 170 Z', fill:on?ACC:skin, stroke:on?ACC:edge,'stroke-width':2, opacity:fill});
+      A('text',{x:d.x+r, y:150, 'font-family':'Inter, sans-serif','font-size':19,'font-weight':700, fill:on?'#fff':'#6d6256','text-anchor':'middle', opacity:fill}, String(d.n)); });
+    A('path',{d:thumb, fill:skin, stroke:edge,'stroke-width':2, opacity:fill});
+    A('text',{x:42, y:240, 'font-family':'Inter, sans-serif','font-size':19,'font-weight':700, fill:'#6d6256','text-anchor':'middle', opacity:fill}, '1');
+    A('path',{d:'M 118 286 L 238 286 L 232 322 L 124 322 Z', fill:skin, stroke:edge,'stroke-width':2, opacity:fill});
+  }
+}
+
+function strip(t){
+  const y=1140, x0=50, step=40, barGap=18;
+  const ln = seg(t, 10.8, 11.3);
+  if (ln>0) E('line',{x1:x0, y1:y-40, x2:x0+(670-x0)*ln, y2:y-40, stroke:LINE,'stroke-width':1.5});
+  let x=x0, bar=1;
+  NOTES.forEach((nt,i)=>{
+    if (nt[2]!==bar){ x+=barGap; bar=nt[2]; }
+    const f = seg(t, 11.0 + i*0.05, 11.25 + i*0.05);
+    if (f>0){
+      const on=i===CUR;
+      if (on) E('rect',{x:x-3, y:y-24, width:38, height:46, rx:8, fill:INK, opacity:f});
+      E('text',{x:x+16, y:y+2, 'font-family':'Instrument Serif, serif','font-size':28, fill:on?'#f4efe6':'#8a8175','text-anchor':'middle', opacity:f}, nt[0]);
+      E('text',{x:x+16, y:y+18, 'font-family':'IBM Plex Mono, monospace','font-size':11, fill:on?'#f2a182':'#a79e90','text-anchor':'middle', opacity:f}, String(nt[1]));
+    }
+    x += step;
+  });
+}
+
+function titles(t){
+  const f = seg(t, 11.9, 12.5);
+  if (f<=0) return;
+  E('text',{x:50, y:150, 'font-family':'IBM Plex Mono, monospace','font-size':15,'letter-spacing':2.2, fill:MUTED, opacity:f}, 'HOW TO PLAY THIS PIANO PART  ·  SAMPLE PASSAGE');
+  E('text',{x:48, y:226, 'font-family':'Instrument Serif, serif','font-size':76, fill:INK, opacity:f}, 'Ode to Joy');
+  E('text',{x:50, y:262, 'font-family':'Inter, sans-serif','font-size':20, fill:'#5d564c', opacity:f}, 'Beethoven · Symphony No. 9 · opening, right hand');
+  E('rect',{x:396, y:300, width:150, height:42, rx:21, fill:INK, opacity:f});
+  E('text',{x:471, y:328, 'font-family':'IBM Plex Mono, monospace','font-size':19, fill:'#f4efe6','text-anchor':'middle', opacity:f}, 'frame 17 / 60');
+  E('rect',{x:50, y:300, width:210, height:42, rx:21, fill:'none', stroke:INK,'stroke-width':1.5, opacity:f});
+  E('text',{x:155, y:328, 'font-family':'Inter, sans-serif','font-size':18,'font-weight':600, fill:INK,'text-anchor':'middle', opacity:f}, 'bar 2 · G · finger 5');
+}
+
+function renderAt(t){
+  t = Math.max(0, Math.min(DUR, t));
+  svg.innerHTML='';
+  E('rect',{width:W, height:H, fill:PAPER});
+  // caption of the stage being drawn
+  const stage = t<1 ? 'paper' : t<2.7 ? 'case' : t<5.2 ? 'white keys' : t<6.5 ? 'black keys' : t<7.4 ? 'note names' : t<8.0 ? 'lit key' : t<8.8 ? 'finger cue' : t<10.8 ? 'right hand' : t<11.9 ? 'note strip' : 'titles';
+  E('text',{x:50, y:70, 'font-family':'IBM Plex Mono, monospace','font-size':16,'letter-spacing':2, fill:MUTED}, 'MAKING-OF  ·  ODE TO JOY FLIPBOOK');
+  E('text',{x:670, y:70, 'font-family':'IBM Plex Mono, monospace','font-size':16,'letter-spacing':1.5, fill:ACC, 'text-anchor':'end'}, stage.toUpperCase());
+  E('line',{x1:50, y1:88, x2:670, y2:88, stroke:LINE,'stroke-width':1.5});
+  // guides
+  const pg = seg(t, 0.0, 1.0);
+  if (pg>0 && t<12.6){ drawPath('M 50 380 H 670', pg, {stroke:LINE,'stroke-width':1,'stroke-dasharray':'4 6'}); }
+  titles(t);
+  keyboard(t, -40, 190, 0.83);
+  strip(t);
+  hand(t);
+  // finish: the real rendered frame slides in and holds for the last 1.2 s
+  const fin = 0; // fix 3: the end holds the finished vertical drawing (like the idea 2 making-of) instead of the 16:9 frame as a band
+  if (fin>0){
+    E('rect',{x:0, y:0, width:W, height:H, fill:PAPER, opacity:fin});
+    const im=document.createElementNS(NS,'image'); im.setAttribute('href','frames/frame-17.png'); im.setAttribute('x',0); im.setAttribute('y', (H-405)/2 - 60); im.setAttribute('width',720); im.setAttribute('height',405); im.setAttribute('opacity',fin); svg.appendChild(im);
+    E('text',{x:360, y:960, 'font-family':'Instrument Serif, serif','font-size':44, fill:INK,'text-anchor':'middle', opacity:fin}, 'finished frame 17 / 60');
+    E('text',{x:360, y:1000, 'font-family':'Inter, sans-serif','font-size':20, fill:'#5d564c','text-anchor':'middle', opacity:fin}, 'bar 2 · G · finger 5 · from the 60-frame flipbook');
+  }
+}
+window.renderAt = renderAt; window.seek = renderAt; window.__dur = DUR; window.__pageReady = true;
+renderAt(0);
+</script>
+</body></html>

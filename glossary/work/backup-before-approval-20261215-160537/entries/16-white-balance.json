@@ -1,0 +1,28 @@
+{
+  "n": 16,
+  "id": "white-balance",
+  "term": "White balance",
+  "category": "Light and color",
+  "meaning": "A camera setting that says what color of light counts as white, so white things look white.",
+  "when_to_use": "Pick one value for each scene and keep it, so cuts match. Change it on purpose to make a scene colder or warmer.",
+  "good": "The same value in every shot of a scene, then color grading on top.",
+  "bad": "Each shot made alone drifts. The two pad takes already differ: one leans blue, one leans purple.",
+  "brief_phrase": "white balance: neutral, white rocket body reads near grey-white, same in all pad shots",
+  "aliases": [
+    "wb",
+    "color temperature"
+  ],
+  "related": [
+    "color grading",
+    "golden hour"
+  ],
+  "picture": "pictures/16-white-balance.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/wb-cool.jpg",
+    "sources/wb-asmade.jpg",
+    "sources/wb-warm.jpg"
+  ],
+  "picture_note": "Mockup from the proposal sample. Color shifted in code on one real frame.",
+  "status": "built 2026-12-15 from Jose's 30-term list; term approval not recorded on the box"
+}

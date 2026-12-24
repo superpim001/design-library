@@ -1,0 +1,306 @@
+{
+  "note": "Pre-registered expected results for glossary-lint and the glossary checks. Written 2026-12-15 before glossary-lint.py existed and before any run. Order comes from glossary-30-terms.md (Jose's list).",
+  "list_order": [
+    {
+      "n": 1,
+      "id": "shot",
+      "term": "Shot",
+      "category": "Shots and framing"
+    },
+    {
+      "n": 2,
+      "id": "shot-size",
+      "term": "Shot size",
+      "category": "Shots and framing"
+    },
+    {
+      "n": 3,
+      "id": "camera-angle",
+      "term": "Camera angle",
+      "category": "Shots and framing"
+    },
+    {
+      "n": 4,
+      "id": "insert-shot",
+      "term": "Insert shot",
+      "category": "Shots and framing"
+    },
+    {
+      "n": 5,
+      "id": "rule-of-thirds",
+      "term": "Rule of thirds",
+      "category": "Shots and framing"
+    },
+    {
+      "n": 6,
+      "id": "push-in",
+      "term": "Push-in",
+      "category": "Camera moves"
+    },
+    {
+      "n": 7,
+      "id": "tilt",
+      "term": "Tilt",
+      "category": "Camera moves"
+    },
+    {
+      "n": 8,
+      "id": "tracking-shot",
+      "term": "Tracking shot",
+      "category": "Camera moves"
+    },
+    {
+      "n": 9,
+      "id": "locked-off-shot",
+      "term": "Locked-off shot",
+      "category": "Camera moves"
+    },
+    {
+      "n": 10,
+      "id": "aperture",
+      "term": "Aperture",
+      "category": "Lens and focus"
+    },
+    {
+      "n": 11,
+      "id": "depth-of-field",
+      "term": "Depth of field",
+      "category": "Lens and focus"
+    },
+    {
+      "n": 12,
+      "id": "rack-focus",
+      "term": "Rack focus",
+      "category": "Lens and focus"
+    },
+    {
+      "n": 13,
+      "id": "bokeh",
+      "term": "Bokeh",
+      "category": "Lens and focus"
+    },
+    {
+      "n": 14,
+      "id": "lighting-direction",
+      "term": "Lighting direction",
+      "category": "Light and color"
+    },
+    {
+      "n": 15,
+      "id": "golden-hour",
+      "term": "Golden hour",
+      "category": "Light and color"
+    },
+    {
+      "n": 16,
+      "id": "white-balance",
+      "term": "White balance",
+      "category": "Light and color"
+    },
+    {
+      "n": 17,
+      "id": "color-grading",
+      "term": "Color grading",
+      "category": "Light and color"
+    },
+    {
+      "n": 18,
+      "id": "montage",
+      "term": "Montage",
+      "category": "Editing"
+    },
+    {
+      "n": 19,
+      "id": "match-cut",
+      "term": "Match cut",
+      "category": "Editing"
+    },
+    {
+      "n": 20,
+      "id": "cutaway",
+      "term": "Cutaway",
+      "category": "Editing"
+    },
+    {
+      "n": 21,
+      "id": "pacing",
+      "term": "Pacing",
+      "category": "Editing"
+    },
+    {
+      "n": 22,
+      "id": "sound-design",
+      "term": "Sound design",
+      "category": "Sound"
+    },
+    {
+      "n": 23,
+      "id": "ducking",
+      "term": "Ducking",
+      "category": "Sound"
+    },
+    {
+      "n": 24,
+      "id": "type-hierarchy",
+      "term": "Type hierarchy",
+      "category": "Typography"
+    },
+    {
+      "n": 25,
+      "id": "kerning",
+      "term": "Kerning",
+      "category": "Typography"
+    },
+    {
+      "n": 26,
+      "id": "tabular-figures",
+      "term": "Tabular figures",
+      "category": "Typography"
+    },
+    {
+      "n": 27,
+      "id": "grid",
+      "term": "Grid",
+      "category": "Layout"
+    },
+    {
+      "n": 28,
+      "id": "whitespace",
+      "term": "Whitespace",
+      "category": "Layout"
+    },
+    {
+      "n": 29,
+      "id": "accent-color",
+      "term": "Accent color",
+      "category": "Design color"
+    },
+    {
+      "n": 30,
+      "id": "contrast-ratio",
+      "term": "Contrast ratio",
+      "category": "Design color"
+    }
+  ],
+  "entry_required_fields": [
+    "n",
+    "id",
+    "term",
+    "category",
+    "meaning",
+    "when_to_use",
+    "good",
+    "bad",
+    "brief_phrase",
+    "aliases",
+    "picture",
+    "picture_kind",
+    "picture_sources",
+    "picture_note",
+    "status"
+  ],
+  "picture_kinds_allowed": [
+    "existing frame",
+    "labeled local mockup"
+  ],
+  "glossary_checks": {
+    "G1": "exactly 30 entries, numbered 1..30, in Jose's list order, ids and terms as listed",
+    "G2": "every entry has every required field, non-empty",
+    "G3": "every entry's picture file exists, and picture_kind is 'existing frame' or 'labeled local mockup'",
+    "G4": "no alias or term is shared by two entries",
+    "G5": "glossary.md lists all 30 terms in list order, each with its brief phrase",
+    "G6": "page/glossary.html exists, links every entry picture, and shows all 30 terms"
+  },
+  "glossary_cases": {
+    "good-glossary": {
+      "exit": 0,
+      "failed_checks": []
+    },
+    "bad-29-entries": {
+      "exit": 1,
+      "failed_checks": [
+        "G1"
+      ]
+    },
+    "bad-order-swapped": {
+      "exit": 1,
+      "failed_checks": [
+        "G1"
+      ]
+    },
+    "bad-missing-brief-phrase": {
+      "exit": 1,
+      "failed_checks": [
+        "G2"
+      ]
+    },
+    "bad-picture-missing": {
+      "exit": 1,
+      "failed_checks": [
+        "G3"
+      ]
+    },
+    "bad-generated-picture-kind": {
+      "exit": 1,
+      "failed_checks": [
+        "G3"
+      ]
+    },
+    "bad-duplicate-alias": {
+      "exit": 1,
+      "failed_checks": [
+        "G4"
+      ]
+    },
+    "bad-md-missing-term": {
+      "exit": 1,
+      "failed_checks": [
+        "G5"
+      ]
+    },
+    "bad-page-missing-picture": {
+      "exit": 1,
+      "failed_checks": [
+        "G6"
+      ]
+    }
+  },
+  "brief_checks": {
+    "B1": "every known fixed field (a glossary term or alias used as the key before ':') has a value",
+    "B2": "a value in a fixed field that names a glossary term or alias from a different entry than the field is flagged (mismatch)",
+    "B3": "a fixed-field-looking line whose key is not a glossary term or alias is flagged as an unknown term (warn)",
+    "B4": "lines after a '---' line are free prose and are never checked"
+  },
+  "brief_cases": {
+    "good-brief": {
+      "exit": 0,
+      "flagged": []
+    },
+    "alias-brief": {
+      "exit": 0,
+      "flagged": []
+    },
+    "prose-unknown-ok": {
+      "exit": 0,
+      "flagged": []
+    },
+    "unknown-term-field": {
+      "exit": 1,
+      "flagged": [
+        "B3"
+      ]
+    },
+    "empty-field-value": {
+      "exit": 1,
+      "flagged": [
+        "B1"
+      ]
+    },
+    "mismatch-value": {
+      "exit": 1,
+      "flagged": [
+        "B2"
+      ]
+    }
+  }
+}

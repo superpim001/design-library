@@ -1,0 +1,34 @@
+{
+  "n": 19,
+  "id": "match-cut",
+  "term": "Match cut",
+  "category": "Editing",
+  "meaning": "A cut that joins two shots by a shared shape, action or position.",
+  "when_to_use": "To move between places or times without losing the viewer, like the round countdown clock cutting to the round Earth.",
+  "good": "The shared shape or action sits in the same place in both frames.",
+  "bad": "A cut called a match cut where nothing lines up.",
+  "brief_phrase": "edit: match cut, clock circle to Earth circle, same center",
+  "aliases": [
+    "match-cut"
+  ],
+  "related": [
+    "montage",
+    "cutaway"
+  ],
+  "picture": "pictures/19-match-cut.jpg",
+  "picture_kind": "labeled local mockup",
+  "picture_sources": [
+    "sources/f-1745f397-0.5.jpg",
+    "sources/f-beb398ff-0.5.jpg"
+  ],
+  "picture_note": "Two existing frames with the shared round shape marked, labeled.",
+  "status": "approved",
+  "approval": {
+    "status": "approved",
+    "quote": "OK the 30 as is",
+    "date": "2026-12-09",
+    "timezone": "America/New_York",
+    "relayed": "relayed via MOMO",
+    "source": "Jose's pick on the Dec 9 card"
+  }
+}
