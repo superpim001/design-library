@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Marcellus;src:url('file:///usr/share/fonts/truetype/sand-box/google/Marcellus/Marcellus-Regular.ttf');}
+@font-face{font-family:Cinzel;src:url('file:///usr/share/fonts/truetype/sand-box/google/Cinzel/Cinzel-VariableFont_wght.ttf');}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#111;font-family:Cinzel,serif;color:#F8E6B0}
+.board{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:1920px;height:1080px}
+.cell{position:relative;overflow:hidden;background:#212115 center/cover no-repeat}
+.bgd{background-image:url('bg-dark-field.jpg')}
+.bgg{background-image:url('bg-gameplay.jpg')}
+.tag{position:absolute;left:14px;bottom:12px;font:20px sans-serif;color:#ddd;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:4px;z-index:5}
+.rule{display:flex;align-items:center;gap:10px}
+.rule i{display:block;height:1.5px;background:linear-gradient(90deg,rgba(248,230,176,0),#E8D49A)}
+.rule i.r{background:linear-gradient(90deg,#E8D49A,rgba(248,230,176,0))}
+.dia{width:9px;height:9px;background:#F1E0A6;transform:rotate(45deg)}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 3px 10px rgba(0,0,0,.6)}
+.title{font-family:Marcellus,serif;font-size:60px;font-weight:400;letter-spacing:.01em;color:#FAE9AF}
+.rule.w{width:420px;margin-top:26px}
+.rule.w i{flex:1}
+.sub{font-size:30px;letter-spacing:.42em;margin-left:.42em;color:#F8E6B0}
+.name{font-family:Marcellus,serif;font-size:96px;color:#F7E6AC}
+.cta{font:24px sans-serif;color:#E2E8D5;margin-top:34px;opacity:.9}
+.chap{position:absolute;top:48px;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-shadow:0 3px 8px rgba(0,0,0,.75)}
+.chap .rule{width:300px;margin-bottom:14px}.chap .rule i{flex:1}
+.chap h2{font-size:64px;font-weight:500;letter-spacing:.2em;margin-left:.2em}
+.strip{position:absolute;left:0;right:0;bottom:0;height:150px;background:rgba(18,24,14,.62);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 40px}
+.lane{position:relative;height:26px}
+.blk{position:absolute;top:0;height:26px;border-radius:4px;background:rgba(108,84,144,.85)}
+.blk.b{background:rgba(120,150,90,.85)}
+.ph{position:absolute;top:-14px;bottom:-14px;width:4px;background:#E4F0F0;box-shadow:0 0 10px #E4F0F0}
+.sb{position:absolute;inset:0;background:#09070A;display:flex;flex-direction:column;align-items:center;padding-top:34px}
+.sb h2{font-size:38px;letter-spacing:.3em;margin:0 0 24px .3em;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(4,212px);gap:14px 14px}
+.th{position:relative;width:212px;height:119px;background:url('bg-gameplay.jpg') center/cover;border:1px solid rgba(248,230,176,.25)}
+.th:nth-child(even){background-image:url('bg-dark-field.jpg')}
+.th span{position:absolute;left:6px;top:5px;font:16px sans-serif;color:#fff;background:rgba(0,0,0,.6);padding:2px 8px}
+</style></head><body><div class="board">
+<div class="cell bgd"><div class="center"><div class="title">how this piano intro was made</div><div class="rule w"><i></i><div class="dia"></div><i class="r"></i></div></div><div class="tag">1 · title card (idea 1)</div></div>
+<div class="cell bgg"><div class="chap"><div class="rule"><i></i><div class="dia"></div><i class="r"></i></div><h2>PEDAL</h2></div>
+ <div class="strip"><div class="lane"><div class="blk" style="left:0;width:180px"></div><div class="blk" style="left:200px;width:120px"></div><div class="blk" style="left:520px;width:260px"></div><div class="blk" style="left:900px;width:300px"></div><div class="blk" style="left:1300px;width:200px"></div><div class="blk" style="left:1580px;width:260px"></div></div>
+ <div class="lane"><div class="blk b" style="left:60px;width:300px"></div><div class="blk b" style="left:420px;width:200px"></div><div class="blk b" style="left:760px;width:380px"></div><div class="blk b" style="left:1260px;width:420px"></div></div>
+ <div class="lane"><div class="blk" style="left:0;width:90px;background:rgba(150,110,80,.85)"></div><div class="blk" style="left:640px;width:90px;background:rgba(150,110,80,.85)"></div><div class="blk" style="left:1180px;width:90px;background:rgba(150,110,80,.85)"></div></div>
+ <div class="ph" style="left:57%"></div></div><div class="tag" style="bottom:160px">2 · chapter title + layer strip (ideas 2, 4)</div></div>
+<div class="cell"><div class="sb"><h2>STORYBOARD</h2><div class="grid"><div class="th"><span>1A</span></div><div class="th"><span>2B</span></div><div class="th"><span>3C</span></div><div class="th"><span>4A</span></div><div class="th"><span>5B</span></div><div class="th"><span>6C</span></div><div class="th"><span>7A</span></div><div class="th"><span>8B</span></div></div></div><div class="tag">3 · storyboard grid (idea 3)</div></div>
+<div class="cell bgd"><div class="center"><div class="name">athena</div><div class="rule w" style="margin:18px 0 22px"><i></i><div class="dia"></div><i class="r"></i></div><div class="sub">THE PIANO INTRO</div><div class="cta">proof of use · bookmark #71 layout</div></div><div class="tag">4 · end card, same furniture (idea 1)</div></div>
+</div></body></html>
