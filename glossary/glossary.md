@@ -7,6 +7,8 @@ Pictures come from existing After the Quiet frames or from labeled local mockups
 Briefs cite a word by its term or an alias, as a fixed field: `focus: rack, clock (near) to rocket (far), 1.5 s`. `glossary-lint.py brief <file>` checks those fields. Lines after a `---` line are free prose and are not checked.
 Approval: Jose approved the list as is. His pick on the Dec 9 card was `OK the 30 as is`, 2026-12-09, America/New_York, relayed via MOMO.
 
+All glossaries are listed in [README.md](README.md). UI/UX craft terms (70, from bookmark new #6) live in [ui-ux-craft.md](ui-ux-craft.md); these 30 stay as approved.
+
 
 ## shots and framing
 

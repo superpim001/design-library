@@ -1,5 +1,7 @@
 # Visual reference: @JaceSpidoodle UI/UX craft terms (bookmark new #6 of 29, poteto folder)
 
+**Live glossary: [/home/box/shared/design-library/glossary/ui-ux-craft.md](../../glossary/ui-ux-craft.md).** All 70 terms from the post are defined there in plain English, grouped by the post's 11 categories. Bots building UI should read that file. The index of every glossary is [glossary/README.md](../../glossary/README.md). This page stays as the review record: source links, the mapping of each term, and the proof.
+
 - Source post: https://x.com/JaceSpidoodle/status/2129396769113112592 by Jace (@JaceSpidoodle), Saturday, December 5, 2026, 9:05 PM ET. Chinese text, translated here.
 - Quoted post: lauren (@poteto), "learn new words. you can only ask for what you can imagine", https://x.com/poteto/status/2128224903812006072, Wednesday, December 2, 2026, 3:28 PM ET
 - Saved copy: /home/box/shared/articles/2026-12-25-x-JaceSpidoodle-2129396769113112592.md (191 lines, read in full). Raw JSON in raw/ next to it (8 files, no images).
@@ -14,16 +16,22 @@ The brief calls this "69 UI/UX craft terms". The saved post and the raw API text
 
 None. The post and the quoted post carry no photos or GIFs. The only video in the thread is a 42.7 s clip on a comment's quoted post by @sorcererxw announcing a term tool (@SpellTip); it is outside the bookmark and was not watched. So there are no source crops, fonts or hex codes from the post. The proof board is our own labeled mockup that applies the terms.
 
-## Status counts (70 terms)
+## Where the glossary lives (updated 2026-12-25)
 
-- already in glossary: 2 (tabular figures #26, kerning #25)
+Jose asked for a real glossary, with every listed word defined and organized. The definitions now live in `glossary/ui-ux-craft.md`, and `glossary/README.md` lists every glossary. Jose allowed the glossary to grow past the old 30-entry lock, so `glossary-lint.py` now also checks the UI/UX craft glossary (M1 to M6). Jose's 30 core entries are unchanged.
+
+## Status counts from the review (70 terms)
+
+- already in core glossary: 2 (tabular figures #26, kerning #25)
 - already covered elsewhere in the design library (skills, motion-words): 12
-- newly added (kept here as reference): 55
-- skipped: 1 (eventual consistency)
+- newly kept in the review: 55
+- noted as a backend term: 1 (eventual consistency)
 
-The glossary itself was not edited. glossary-lint.py check G1 requires exactly Jose's 30 approved entries ("OK the 30 as is", 2026-12-09), so adding entries would fail the lint. Baseline lint before this review: RESULT: 0 checks failed.
+All 70 are defined in the live glossary, including eventual consistency, which is defined and marked as a backend and distributed-systems term.
 
-## Full mapped table
+## Full mapped table (review record)
+
+Definitions for use are in the live glossary linked at the top.
 
 | # | Chinese | English | category | status | where already / why skipped | plain meaning | good / bad |
 |---|---|---|---|---|---|---|---|
