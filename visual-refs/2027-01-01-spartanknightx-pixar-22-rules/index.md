@@ -83,5 +83,6 @@ Full image: [crops/story-spine-full.jpg](crops/story-spine-full.jpg)
 ## Related files
 
 - [ideas.md](ideas.md) — reusable ways to apply this.
+- [Stone & Parker: "but" and "therefore"](../2027-01-01-stone-parker-but-therefore/index.md) — check the connections between story-spine beats after drafting; see its [beat check](../2027-01-01-stone-parker-but-therefore/ideas.md#beat-check).
 - Proof: /workspace/reviews/bookmarks/pixar-proof/pixar-proof-board.png — six-beat, 15-second storyboard for a made-up voice notes app.
 - Full source text read: /workspace/reviews/bookmarks/pixar-proof/source-article.md.
